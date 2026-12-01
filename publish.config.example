@@ -1,0 +1,18 @@
+# Copy this file to scripts/publish.config and fill it in.
+# Every value can also be overridden by an environment variable of the same name.
+
+# Public app hostname (no scheme)
+HOST=your-app.app.workbuddy.host
+
+# Share-link query string, e.g. ?sharecode=XXXX; leave empty if none
+SHARE=?sharecode=YOUR_CODE
+
+# Admin credentials (used only by local scripts to read data; keep secret)
+USER=admin
+PASSWORD=admin123
+
+# Absolute path to the workspace root
+WORKSPACE=C:\path\to\your\workspace
+
+# Project folder relative to WORKSPACE (seed-data lives at <WORKSPACE>/<PROJECT_DIR>/seed-data)
+PROJECT_DIR=your-project-folder
