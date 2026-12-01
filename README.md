@@ -11,7 +11,7 @@ Every skill here is **battle-tested** before it is published, and comes with an 
 
 ## Skills
 
-### [Anchor](anchor/) — get your local Node app online in minutes, no Cloudflare or server needed
+### [Anchor](Anchor/) — get your local Node app online in minutes, no Cloudflare or server needed
 
 > *Publish it once. Anchor it for good.*
 
@@ -28,15 +28,15 @@ Every skill here is **battle-tested** before it is published, and comes with an 
 
 **Not for:** static single-page sites, production systems needing guaranteed durability, or projects with external databases.
 
-📖 [Complete English guide](anchor/GUIDE.md) — advantages, limitations, target audience, step-by-step usage, output compatibility, and detailed reset-risk analysis.
-📄 [Skill definition](anchor/SKILL.md) · 🧰 [Bundled scripts](anchor/scripts/)
+📖 [Complete English guide](Anchor/GUIDE.md) — advantages, limitations, target audience, step-by-step usage, output compatibility, and detailed reset-risk analysis.
+📄 [Skill definition](Anchor/SKILL.md) · 🧰 [Bundled scripts](Anchor/scripts/)
 
 ---
 
 ## How to use a skill from this repo
 
 1. Download or clone this repository.
-2. Copy the skill folder (for example `anchor/`) into your Agent's skills directory (commonly `~/.workbuddy/skills/` or `~/.claude/skills/`).
+2. Copy the skill folder (for example `Anchor/`) into your Agent's skills directory (commonly `~/.workbuddy/skills/` or `~/.claude/skills/`).
 3. The `SKILL.md` at the root of that folder is what the Agent loads automatically.
 4. That is it — start a conversation and describe what you want in plain language.
 
