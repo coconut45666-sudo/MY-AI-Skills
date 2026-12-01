@@ -1,69 +1,60 @@
-# Anchor — why this skill exists
+# MY-AI-Skills
 
-*Publish it once. Anchor it for good.*
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Skills](https://img.shields.io/badge/skills-1-blue.svg)](#skills)
 
-## In one sentence
+Practical Agent Skills born from real work — the kind you wish you had the first time you hit the problem.
 
-Turn a Node + SQLite site that runs on your laptop into a public URL anyone can open — no Cloudflare signup, no server purchase, no DNS setup — and make its data survive sandbox resets. The point is to let more people get their idea online quickly and for free; working in mainland China without a VPN is a bonus.
+Every skill here is **battle-tested** before it is published, and comes with an honest write-up of what it can and cannot do.
 
-## Why not an off-the-shelf solution (GitHub research, 2026-11-30)
+---
 
-| Existing option | Why it does not fit |
-| --- | --- |
-| `html-deploy` / `edgeone` / `pagepub` | Single static HTML only; no Node server or SQLite |
-| `publish` (yc-software/qm) | Explicitly "No public URL", scope-bound, different `apps` tool |
-| `neynar-deploy` / `vercel-deploy` / `netlify-deploy` | Stateless Vite/Next/Hono targets; no local SQLite or file storage |
-| `PinMe` | Built on **Cloudflare Workers + D1** — the exact thing to bypass; requires rewriting the app |
-| `node-deploy` / generic `deploy` | Build/start commands only; no fix for filtered artifacts, gateway host rewriting, or data rebuilds |
+## Skills
 
-Conclusion: **no existing skill covers "zero-signup publishing + no server + data survives rebuild"**, so **Anchor** was created.
+### [Anchor](anchor/) — get your local Node app online in minutes, no Cloudflare or server needed
 
-See [GUIDE.md](GUIDE.md) for the full English guide: advantages, disadvantages, target audience, usage, output compatibility, and detailed reset risks.
+> *Publish it once. Anchor it for good.*
 
-## What "no Cloudflare needed" means here
+**The problem it solves:** You built a Node + SQLite app that works locally. You want a link that anyone can just click — no Cloudflare account, no credit card, no DNS, no server to maintain — and you do not want uploaded files to disappear when the runtime resets. Anchor is about lowering the barrier: more people should be able to put an idea online quickly and for free. (It also works in mainland China without a VPN — a useful side effect, not the point.)
 
-The usual path to a public app means a Cloudflare account with Workers + D1, or a VPS + domain. This skill publishes a self-contained Node service through WorkBuddy's "Publish App" capability; the live domain is served by `CloudStudio Gateway`. No account to create, no card to enter, no DNS to configure. It also works in mainland China without a VPN — a useful side effect, not the main goal.
+**What Anchor gives you:**
+- A public, clickable URL served by CloudStudio Gateway, reachable in mainland China without a VPN
+- A repeatable recipe for the three things that silently break such deployments: filtered build output, gateway `Host` rewriting (the dreaded 403 "untrusted request origin"), and sandbox rebuilds wiping data
+- `seed-data/` consolidation so uploaded files become part of the initial snapshot
+- Read-only backup + optional scheduled consolidation, with safety valves against mass deletion
+- An honest risk matrix: exactly which data survives a rebuild and which does not
 
-```bash
-curl -s -I https://<your-domain>/ | grep -i '^server:'
-# Server: CloudStudio Gateway  <- not cloudflare
-```
+**Who it is for:** anyone with a working Node + SQLite app who wants a shareable link fast — students, indie makers, hobbyists, small teams; people who want to avoid account/credit-card/DNS setup; anyone burned by Cloudflare Workers complexity or access issues.
 
-There is no runtime Cloudflare dependency in the source; the word appears only in watermark scanners and smoke tests as whitelist text.
+**Not for:** static single-page sites, production systems needing guaranteed durability, or projects with external databases.
 
-## The three real problems this skill solves
+📖 [Complete English guide](anchor/GUIDE.md) — advantages, limitations, target audience, step-by-step usage, output compatibility, and detailed reset-risk analysis.
+📄 [Skill definition](anchor/SKILL.md) · 🧰 [Bundled scripts](anchor/scripts/)
 
-1. **Publish sandbox filters build output.** `dist/` filtered → homepage 503; `data-runtime/` filtered → empty database; `.env` filtered by `.gitignore` → lost secrets. Fix: ship `public-web/`, `seed-data/`, `env.config` copies with startup auto-restore.
-2. **Gateway rewrites `Host` → login 403.** Browser `Origin` never matches the server-computed origin ("untrusted request origin"). Fix: forwarded headers + `PUBLIC_ORIGIN` + trusted-origin whitelist, plus mandatory verification with a real `Origin`.
-3. **Sandbox rebuild loses data.** The runtime disk is replaced. Fix: consolidate into `seed-data/` + republish + optional scheduled consolidation, with honest disclosure of what remains unprotected.
+---
 
-## When a reset happens (must be disclosed to users)
+## How to use a skill from this repo
 
-| Situation | Reset? | Notes |
-| --- | --- | --- |
-| Republish / update live | Yes | Runtime disk restored from the new publish package |
-| Delete the application | Yes, permanent | Data unrecoverable — export first |
-| Platform maintenance / resource recycling / migration | Possible, timing unknown | No public schedule |
-| Daily visits, multi-user login, uploads/downloads | No | Ordinary reads and writes |
-| Closing the browser, shutting down the PC, switching devices | No | Server-side state is unaffected |
+1. Download or clone this repository.
+2. Copy the skill folder (for example `anchor/`) into your Agent's skills directory (commonly `~/.workbuddy/skills/` or `~/.claude/skills/`).
+3. The `SKILL.md` at the root of that folder is what the Agent loads automatically.
+4. That is it — start a conversation and describe what you want in plain language.
 
-After consolidation, **file-type data survives rebuilds**; **files uploaded the same day but not yet consolidated**, and **changed passwords / daily reports / settings** can still revert to the initial state. Full permanence requires your own server (Plan A) or a managed cloud database.
+---
 
-## Prerequisites
+## Design principles
 
-- Project is a single-port HTTP service using only SQLite + local files; no MySQL/Redis/external dependencies.
-- WorkBuddy "Publish App" (sites) capability is available.
-- Node 22.5+ (built-in `node:sqlite`).
-- Python 3 (scripts use only the standard library).
+- **Real problems only.** If I have not hit the problem myself, I do not publish a skill for it.
+- **Honest limitations.** Every skill states what it cannot do and what can still go wrong.
+- **Self-contained.** Scripts use only standard libraries; no surprise dependencies.
+- **English-first.** README, SKILL.md, and references are written in English so anyone can use them.
 
-## Bundled files
+---
 
-- `SKILL.md` — main workflow and decision rules
-- `GUIDE.md` — complete English guide (pros/cons, audience, usage, compatibility, reset risks)
-- `references/publish-adaptations.md` — publish adaptation code patterns
-- `references/data-durability.md` — data durability and reset risk matrix
-- `references/automation.md` — scheduled consolidation
-- `scripts/backup-online.py` — read-only full backup
-- `scripts/sync-online-to-seed.py` — file-state consolidation with safety valves
-- `scripts/check-publish.py` — public verification incl. browser Origin and cookie parsing
-- `scripts/publish.config.example` — configuration template
+## License
+
+MIT. See each skill folder for details. Feel free to use, adapt, and share — a star or an issue with feedback is always appreciated.
+
+---
+
+*Skills reflecting ideas and lessons from real work. Hope they save you some time.*
