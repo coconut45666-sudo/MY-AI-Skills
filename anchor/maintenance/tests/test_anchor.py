@@ -8,10 +8,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "anchor" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 SCRIPT = SCRIPTS / "stage-site.py"
 sys.path.insert(0, str(SCRIPTS))
 import site_files
@@ -35,7 +36,7 @@ class SiteTests(unittest.TestCase):
         self.output = self.root / "ready"
         self.store = self.root / "backups"
         self.data = self.root / "export"
-        self.image = self.data / "相册/照片.png"
+        self.image = self.data / "gallery/café.png"
         self.manifest = self.root / "inventory.json"
         self.state = self.store / ".last-sync.json"
         put(self.site / "dist-server/server.mjs", b"// compiled server")
@@ -77,6 +78,41 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(site_files.inventory(self.web), site_files.inventory(self.output))
         self.assertTrue((self.output / "index.html").exists())
 
+    def test_website_zip_has_only_selected_web_files_at_root(self):
+        approved = self.root / "approved.json"
+        put(approved, b'{"files":["index.html","images/photo.jpg"]}')
+        archive = self.root / "website.zip"
+        result = self.cli("static", self.web, self.output, "--zip", archive, "--public-list", approved)
+        self.assertTrue(result["zipCreated"])
+        with zipfile.ZipFile(archive) as site:
+            self.assertEqual(sorted(site.namelist()), ["images/photo.jpg", "index.html"])
+            self.assertIsNone(site.testzip())
+            for name in site.namelist():
+                self.assertEqual(site.read(name), (self.web / name).read_bytes())
+
+    def test_website_zip_cannot_overwrite_or_include_itself(self):
+        keep = self.root / "existing.zip"
+        put(keep, b"old")
+        for bad in (keep, self.web / "archive.zip", self.output / "site.zip", self.root / "web.bin"):
+            self.cli("static", self.web, self.output, "--zip", bad, ok=False)
+            self.assertFalse(self.output.exists())
+        self.assertEqual(keep.read_bytes(), b"old")
+
+    def test_website_zip_respects_privacy_checks(self):
+        archive = self.root / "website.zip"
+        put(self.web / "backups/private.txt", b"private-value")
+        self.cli("static", self.web, self.output, "--zip", archive, ok=False)
+        self.assertFalse(archive.exists())
+        self.assertFalse(self.output.exists())
+
+    def test_failed_website_zip_leaves_no_partial_outputs(self):
+        archive = self.root / "website.zip"
+        with patch.object(zipfile.ZipFile, "write", side_effect=OSError("simulated disk failure")):
+            with self.assertRaises(OSError):
+                prepare("static", self.web, self.output, archive=archive)
+        self.assertFalse(archive.exists())
+        self.assertFalse(self.output.exists())
+
     def test_local_only_urls_and_missing_static_assets(self):
         for url in ("file:///C:/photos/a.jpg", "http://localhost:8000/img", "C:/secret.jpg",
                     "http://127.0.0.1:3000/a", "blob:https://demo.test/temp", "images/Photo.jpg"):
@@ -90,8 +126,17 @@ class SiteTests(unittest.TestCase):
         put(self.web / "pages/about.html",
             b'<img src="../images/a%20b.png?v=3"><img src="https://example.org/remote.jpg">'
             b'<a download href="/images/photo.jpg">download</a>')
-        prepare("static", self.web, self.output)
+        result = prepare("static", self.web, self.output)
+        self.assertEqual(result["rootRelativeUrls"], 1)
         self.assertEqual((self.output / "images/a b.png").read_bytes(), b"image")
+
+    def test_regular_links_to_missing_files_stop_staging(self):
+        put(self.web / "index.html", b'<a href="files/flyer.txt">Flyer</a>')
+        self.cli("static", self.web, self.output, ok=False)
+        self.assertFalse(self.output.exists())
+        put(self.web / "files/flyer.txt", b"Reading club")
+        result = self.cli("static", self.web, self.output)
+        self.assertEqual(result["rootRelativeUrls"], 0)
 
     def test_node_allowlist_skips_workspace_files(self):
         for name in (".env", "scripts/publish.config", "backups/private.json", "seed-data/old.db",
@@ -181,8 +226,8 @@ class SiteTests(unittest.TestCase):
         put(self.image, b"two")
         changed = self.offline()
         self.assertTrue(changed["needsPublish"])
-        self.assertEqual((self.output / "seed-data/相册/照片.png").read_bytes(), b"two")
-        old = self.store / first["runId"] / "data/相册/照片.png"
+        self.assertEqual((self.output / "seed-data/gallery/café.png").read_bytes(), b"two")
+        old = self.store / first["runId"] / "data/gallery/café.png"
         self.assertEqual(old.read_bytes(), b"one")
 
     def test_unconfirmed_run_is_still_pending_and_stale_id_is_blocked(self):
@@ -265,7 +310,7 @@ class SiteTests(unittest.TestCase):
         put(site_file, b"modified")
         self.cli("verify", self.output, self.store, run, ok=False)
         put(site_file, old)
-        put(self.store / run / "data/相册/照片.png", b"bad")
+        put(self.store / run / "data/gallery/café.png", b"bad")
         self.cli("confirm", self.output, self.store, run, ok=False)
         self.assertFalse((self.store / ".last-published.json").exists())
 

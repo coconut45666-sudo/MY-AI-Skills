@@ -2,12 +2,14 @@
 """Prepare a static site or single-port Node bundle locally. Never deploys."""
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
 import sys
 import tempfile
 import uuid
+import zipfile
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
@@ -33,8 +35,7 @@ def build(kind, source, bundle, public_list):
     if kind == "static":
         regular(source / "index.html")
         copy_verified(source, bundle, inventory(source))
-        check_pages(bundle, static=True, public_list=public_list)
-        return
+        return check_pages(bundle, static=True, public_list=public_list)
 
     entry = Path("dist-server/server.mjs")
     web = Path("public-web")
@@ -45,11 +46,12 @@ def build(kind, source, bundle, public_list):
     shutil.copyfile(source / entry, bundle / entry)
     require(sha256(source / entry) == sha256(bundle / entry), "Server bundle copy failed.")
     copy_verified(source / web, bundle / web, inventory(source / web))
-    check_pages(bundle / web, static=False, public_list=public_list)
+    root_relative = check_pages(bundle / web, static=False, public_list=public_list)
 
     config = source / "env.config"
     if config.exists() or config.is_symlink():
         (bundle / "env.config").write_text(public_config(config), encoding="utf8")
+    return root_relative
 
 
 def snapshot(data, store, run_id, manifest, previous):
@@ -80,8 +82,26 @@ def snapshot(data, store, run_id, manifest, previous):
     return listing
 
 
+def website_zip(folder, archive, expected):
+    """Write the reviewed public files directly at the host's document root."""
+    stream = archive.open("xb")
+    try:
+        with stream, zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as site:
+            for path in expected:
+                site.write(folder / path, arcname=path)
+        with zipfile.ZipFile(archive) as site:
+            require(site.namelist() == list(expected), "Website ZIP file list mismatch.")
+            for path, digest in expected.items():
+                with site.open(path) as member:
+                    require(hashlib.file_digest(member, "sha256").hexdigest() == digest,
+                            "Website ZIP content mismatch.")
+    except BaseException:
+        archive.unlink(missing_ok=True)
+        raise
+
+
 def prepare(kind, source, output, *, data=None, backups=None, manifest=None, offline=False,
-            public_list=None):
+            public_list=None, archive=None):
     stateful = data is not None
     require((stateful and kind == "node" and backups is not None and (offline ^ (manifest is not None)))
             or (not stateful and backups is None and not offline and manifest is None),
@@ -96,6 +116,11 @@ def prepare(kind, source, output, *, data=None, backups=None, manifest=None, off
         separate(source, output)
     if public_list is not None:
         separate(public_list, source if kind == "static" else source / "public-web", output)
+    if archive is not None:
+        require(kind == "static" and archive.suffix.lower() == ".zip" and archive.parent.is_dir()
+                and not archive.exists() and not archive.is_symlink(),
+                "Choose a new .zip file outside the input and output folders.")
+        separate(source, output, archive)
 
     run_id = uuid.uuid4().hex
     with exclusive(backups) if stateful else nullcontext():
@@ -112,7 +137,7 @@ def prepare(kind, source, output, *, data=None, backups=None, manifest=None, off
 
         with tempfile.TemporaryDirectory(dir=output.parent, prefix=".anchor-stage-") as temp:
             bundle = Path(temp) / "site"
-            build(kind, source, bundle, public_list)
+            root_relative = build(kind, source, bundle, public_list)
             if stateful:
                 listing = snapshot(data, backups, run_id, manifest, previous)
                 copy_verified(backups / run_id / "data", bundle / "seed-data", listing)
@@ -122,15 +147,18 @@ def prepare(kind, source, output, *, data=None, backups=None, manifest=None, off
             bundle.rename(output)
             try:
                 require(inventory(output, bundle=True) == package, "Final package verification failed.")
+                if archive is not None:
+                    website_zip(output, archive, package)
             except Exception:
                 output.rename(bundle)
                 raise
 
         if not stateful:
-            return {"staged": True, "kind": kind, "files": len(package), "includesData": False}
+            return {"staged": True, "kind": kind, "files": len(package), "includesData": False,
+                    "zipCreated": archive is not None, "rootRelativeUrls": root_relative}
         result = {"runId": run_id, "backupComplete": True, "listComplete": True,
                   "syncComplete": True, "needsPublish": previous is None or previous["package"] != package,
-                  "files": len(listing), "confirmed": False}
+                  "files": len(listing), "confirmed": False, "rootRelativeUrls": root_relative}
         atomic_json(backups / run_id / "receipt.json",
                     {**result, "project": str(source.resolve()), "package": package, "data": listing})
         atomic_json(state, result)
@@ -167,6 +195,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="kind", required=True)
     static = actions.add_parser("static", help="stage a public folder containing index.html")
+    static.add_argument("--zip", type=Path, dest="archive", metavar="SITE.zip",
+                        help="also create a verified website ZIP for a static host")
     cmd = actions.add_parser("node", help="stage a bundled Node app")
     for action in (static, cmd):
         action.add_argument("source", type=Path)
@@ -198,6 +228,6 @@ if __name__ == "__main__":
         main()
     except Stop as exc:
         sys.exit(f"Stopped: {exc}")
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile) as exc:
         # Keep paths, credentials and exported data out of automation logs.
         sys.exit(f"Stopped: {type(exc).__name__}. Check paths, input files and available storage.")

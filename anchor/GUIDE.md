@@ -1,56 +1,42 @@
-# Your first shareable website
+# Use Anchor with your agent
 
-You can start with an idea, a folder of HTML files, or a working Node.js app. Anchor helps WorkBuddy make a local preview, prepare a clean package and check the hosted link. Use the platform's address without setting up Cloudflare or buying a domain.
+All agents use the same [anchor.zip](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip). The skill teaches your agent how to prepare and share a site. Publishing also requires a compatible host or a sharing feature available to that agent.
 
-## 1. Install Anchor
+## Install the standard skill
 
-[Download the skill ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/packages/anchor-workbuddy.zip). In WorkBuddy choose **Skills → Add Skill → Upload Skill** (技能 → 添加技能 → 上传技能). Select the ZIP, check that Anchor is enabled, then start a new conversation. See [WorkBuddy's installation guide](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
+**ZIP import** — if your agent accepts standard [Agent Skills](https://agentskills.io/specification) archives, select the downloaded ZIP in its skill importer.
 
-For a file-based skill loader, copy only `anchor/` into its skills directory so the entry is `anchor/SKILL.md`. Keep the lowercase name. Other agents may read the skill but still lack the WorkBuddy publisher.
+**Folder install** — unpack the ZIP once. Copy the entire lowercase `anchor/` folder into your project's skills directory. Keep `SKILL.md` directly inside `anchor/`. Avoid an extra `anchor/anchor/` layer.
 
-## 2. Pick a starting point
-
-**Just an idea?** Describe what someone should see when they open the link.
-
-> 用 Anchor 做一个周末读书会的介绍页。放上时间、地点和我选的海报，手机上也要好读。先给我看预览，不要发布。
-
-**Already have a site?** Select its project folder first.
-
-> Use Anchor to check if this local website can be shared with my classmates. Show me what would be public and what could disappear after a reset. Keep it local for now.
-
-For a portfolio, event page or public collection of files, static pages are often enough. A site where visitors sign in, upload or change shared information needs a backend or suitable platform storage. The included server recipe covers a single-port Node service. Use the project's existing data tools when available.
-
-## 3. Check who sees what
-
-| What you want | How to check it |
+| Agent | Project location of the installed file |
 | --- | --- |
-| Everyone with the link can see the selected photos | Open a photo without signing in. Local paths or browser-only storage won't work on a friend's phone. |
-| People can download a document | Open the actual file in a fresh session. Check that the page doesn't expose other files. |
-| Only you can upload or delete | Check visitor permissions on the server as well as the buttons on the page. |
-| Visitors can submit data | Use a sample entry with permission, verify it from another session and decide where it will be stored. |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/anchor/SKILL.md` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/anchor/SKILL.md` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.agents/skills/anchor/SKILL.md` or `.gemini/skills/anchor/SKILL.md` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.agents/skills/anchor/SKILL.md` or `.github/skills/anchor/SKILL.md` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.agents/skills/anchor/SKILL.md` or `.opencode/skills/anchor/SKILL.md` |
+| [Cursor-compatible projects](https://cursor.com/docs/context/skills) | `.cursor/skills/anchor/SKILL.md` |
 
-Check that names, contact details and images are appropriate for the chosen audience. Keep original files in a separate place.
+These are documented discovery paths. Tool access differs across clients, account plans and remote sessions. A cloud agent needs access to the files in its own workspace. If several agents read the same directory, one copy is enough.
 
-## 4. Publish when ready
+For other clients, use their documented skill directory or ZIP importer. If a marketplace requires additional fields, use the folder or prompt method where available. Reload skills or open a fresh session. Ask *“Use Anchor to check how you could share a site here. Don't publish anything.”* The response should identify an available publishing route or explain that only local preparation is possible.
 
-> 用 Anchor 把这个网站发布到 WorkBuddy。给我分享链接，帮我从访客角度检查首页和海报，告诉我下次更新前需要保存什么。
+## No skill installer?
 
-The account needs lightweight publishing for static content or Publish App (sites) for the Node workflow. WorkBuddy provides the hosted URL. Availability, quotas and any fees depend on your account. Check [WorkBuddy website publishing](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/App-Publishing/Web-App) for current options.
+Paste the following request into any agent that can create a site or work with files. You can also attach [SKILL.md](SKILL.md) and the relevant reference files. Pasting a prompt does not install tools or grant account access.
 
-Open the link on another device or in a private window. Refresh an inner page, check the layout on your phone and open a real file. Share only the intended link. Treat an access code as a credential.
+> Make a small, mobile-friendly website using only the material I select. Check whether this session has a built-in publisher, an existing host, a temporary share link or just local tools. Show me a private preview first. Tell me who could open the link, how long it would work and what a reset might erase. Keep credentials and unrelated files out. Before updating a live site, verify an independent backup and test restoration. Do not publish yet.
 
-## 5. Before an update
+When ready, describe the intended audience and give a separate publishing instruction.
 
-Say you published a gallery with three photos, then uploaded a fourth. If a fresh sandbox starts from that package, the first three return. The fourth can disappear. The same risk applies to edits, deletions, settings or passwords stored only on the runtime disk.
+> Publish the reviewed version using the existing host. My friends should be able to open it without signing in. Do not create a new account, start a paid service or expose a development server. Verify a real photo or download as a visitor. If public hosting is unavailable, give me the prepared site files and tell me what is missing.
 
-> 暂时别更新线上网站。先帮我确认新增内容保存在什么地方，把需要保留的数据导出到沙盒外，在副本里验证能恢复，再告诉我更新会影响什么。
+## Check the result
 
-For a static site, keep the source and assets. For an app with changing data, use its supported export and restore tools. Follow the [recovery checklist](references/data-durability.md). If you cannot restore important changes, postpone the update. Keep the previous backup even after the new site looks healthy.
+1. Open the returned URL from a private window or a different device. A link that needs your own developer session will fail this test.
+2. Open a photo or download a shared file. Check that private content still requires permission.
+3. Check whether the link depends on a running preview, expires or requires an account. Save your original files independently.
 
-## Optional technical details
+The ZIP you install contains **agent instructions**. A website ZIP produced during a project contains **the website**, with `index.html` at its root. Upload only the latter to a compatible static host.
 
-You do not need to run a script to ask Anchor to make a page. The local helpers require Python 3.11+ and its standard library. They package files already available to you and never log in to a website.
-
-[Build and stage a site](references/publish-adaptations.md) · [Verify an exported snapshot](references/data-durability.md) · [Repeatable update checks](references/automation.md)
-
-**Upgrading from 1.x** — replace the old skill with `anchor/`. Retire scheduled jobs that used the old login and sync scripts. Move any credentials out of old configuration files and keep prior backups private. The new version reads no project login configuration.
+[Choose a publishing route](references/publishing.md) · [Build and stage a site](references/publish-adaptations.md) · [Protect updates](references/data-durability.md)

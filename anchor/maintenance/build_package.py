@@ -1,38 +1,29 @@
-"""Build the WorkBuddy distribution from a fixed list of public files."""
+"""Build a single portable Agent Skills archive from reviewed resources."""
 
 import argparse
 import io
-import json
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "anchor"
-PACKAGE = ROOT / "packages" / "anchor-workbuddy.zip"
+SKILL = Path(__file__).resolve().parents[1]
+PACKAGE = SKILL / "downloads/anchor.zip"
 RESOURCES = (
+    "SKILL.md",
     "GUIDE.md",
     "README.md",
     "references/automation.md",
     "references/data-durability.md",
     "references/publish-adaptations.md",
+    "references/publishing.md",
     "scripts/site_files.py",
     "scripts/stage-site.py",
 )
 
 
 def contents():
-    meta = json.loads((SKILL / "_meta.json").read_text(encoding="utf8"))
-    source = (SKILL / "SKILL.md").read_text(encoding="utf8")
-    header, body = source.split("\n---\n", 1)
-    description = next(line for line in header.splitlines() if line.startswith("description: "))
-    fields = ("name", "display_name", "display_name_en", "description_zh", "description_en",
-              "version", "author", "license")
-    values = [f"{key}: {json.dumps(meta[key], ensure_ascii=False)}" for key in fields]
-    workbuddy = "\n".join(["---", *values, description, "---", body])
-    yield "anchor/SKILL.md", workbuddy.encode()
-    yield "anchor/LICENSE", (ROOT / "LICENSE").read_text(encoding="utf8").encode()
     for relative in RESOURCES:
         yield "anchor/" + relative, (SKILL / relative).read_text(encoding="utf8").encode()
+    yield "anchor/LICENSE", (SKILL.parent / "LICENSE").read_text(encoding="utf8").encode()
 
 
 def build():

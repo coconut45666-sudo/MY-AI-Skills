@@ -1,38 +1,58 @@
 ---
 name: anchor
-description: "Create or prepare a small website and share it through WorkBuddy. Use for requests like 'make a website I can send to friends', 'publish without a Cloudflare account', '把本地网站发给朋友', '做个作品集并上线' or '更新网站前保留上传文件'. Covers static sites, single-port Node.js apps, visitor checks and sandbox reset risks. Publishing requires a compatible WorkBuddy capability."
+description: "Create a small website from an idea, share a local project through an available publisher, or update a hosted demo without losing uploads. Use for requests like 'make a site I can send to friends', 'publish my portfolio without buying a domain', 'why does my link only work for me?' or 'save my uploads before redeploying'. Check the actual audience and lifetime of the link."
 license: MIT
 metadata:
   author: coconut45666-sudo
-  version: "2.0.0"
-allowed-tools: Read Glob Grep
+  version: "2.1.0"
+  tags: "agent-skills, codex, claude-code, gemini-cli, github-copilot, opencode, cursor, website-deployment"
 ---
 
 # Anchor
 
-Help the user get a website that opens on someone else's device. Speak their language and handle technical steps for them. Keep credentials, private URLs and backup contents out of logs and prompts.
+Help the user put a working website in someone else's hands. Use their language. Handle technical steps for them. The host supplies the link and storage. Check what this session can actually do.
 
-## Start with the simplest site that fits
+## 1. Identify the goal and available tools
 
-- **Starting with an idea** — build a working local preview from the brief. For a portfolio, event page, album or guide, use a static site with relative asset paths. Use content the user can share. Avoid adding a backend, database or login without a reason.
-- **Existing website** — inspect how it builds, serves assets and saves uploads. Keep its stack and access rules when supported. A local file path, browser storage or `localhost` URL alone cannot share a file with another visitor.
-- **Shared uploads or login** — use the existing application or a single-port Node service with appropriate access controls. Separate who can view content from who can upload, replace or delete it. Never grant public write access just to make a file visible.
+- Separate building, local preview, temporary sharing, first publication and updating an existing site. A preview request alone gives no permission to publish or expose a port.
+- Determine the audience. Anyone with the link, signed-in teammates and named users have different access requirements. For updates, identify the existing site and preserve its access settings.
+- Inspect the available tools, connections, project configuration and runtime. Use the host's current tool descriptions and supported inputs. A skill name, an installed CLI or a URL in a log alone does not prove hosting or visitor access.
 
-Check whether this WorkBuddy session supports the required publishing route. Use lightweight publishing for static content when available, or Publish App (sites) for a self-contained Node service. If hosting is unavailable or the runtime is incompatible, finish the requested local work and explain what remains. Do not invent a public URL, switch providers or enable a paid service without permission.
+## 2. Choose a route that fits
 
-## Before publishing
+Honor the user's approved target and budget. Prefer an existing capability that needs no new signup or billing. See [publishing options](references/publishing.md) for examples.
 
-1. Distinguish a preview from an authorized first publish or update. Verify the target and audience. A request to build, inspect, back up or install this skill alone is not permission to publish.
-2. Explain what will be visible and what a reset can erase. A fresh sandbox can start from the last successfully published snapshot. Later uploads, edits and deletions on its disk can be lost even if the link still opens.
-3. For an existing site with runtime data, follow [the recovery checklist](references/data-durability.md) **before replacing the live version**. Use the app's own export. Check against an independent source inventory, preserve the earlier snapshot and test restoration. If the live inventory is unavailable, say completeness is unverified. Stop on incomplete backup, failed sync, unsupported state or unresolved data loss. For an explicitly requested repeatable workflow, see [the run checks](references/automation.md).
-4. Follow [the packaging guide](references/publish-adaptations.md). Build locally and stage only reviewed files in a fresh directory outside the project. Optional helpers from this skill are `python scripts/stage-site.py static PUBLIC_DIR NEW_DIR` and `python scripts/stage-site.py node PROJECT NEW_DIR`. Both forms omit runtime data. Use the documented snapshot option for stateful updates.
-5. Keep `.env`, `publish.config`, credentials, private exports and backups out of Git and the uploaded directory. Only non-sensitive settings belong in `env.config`. Use private runtime injection for secrets. Stop if a required credential cannot be supplied safely.
-6. For a selection such as “only these three photos”, copy the chosen items into a clean public folder. Use `--public-list` with the approved paths including page assets. Check the final inventory for unrelated files, even if the page never links to them. Test the staged site locally and review what visitors can read and change.
+| Available capability | Action |
+| --- | --- |
+| Built-in site or artifact publisher | Build in its supported format. Check sharing scope, dependencies and storage before using the platform's publish action. |
+| Authorized deployment integration, CLI or existing project pipeline | Verify the connected account, target, build inputs, supported runtime and whether the action replaces a live version. Use only reviewed inputs. |
+| Temporary hosted preview | Use only for an acceptable temporary demo. Determine who can open it and when it stops working. Never silently expose a local development service. |
+| Local execution or file generation only | Provide a working preview and a clean folder or upload-ready ZIP if possible. State which hosting capability is missing. Never invent a link. |
 
-## Publish and verify
+If the user wants an anonymous or durable link and only a restricted or temporary option exists, explain the gap before sharing. Do not change providers, publish source code, create accounts, broaden access or incur charges without authorization.
 
-Use the available WorkBuddy tool and its current schema only with explicit authorization for the reviewed target. Publish the staged directory. For updates, select the existing app. Stop on a failed or ambiguous result and investigate before retrying.
+## 3. Build and protect the content
 
-Use the returned link in a fresh visitor session. Check the real page, an image or intended download, a direct route refresh and mobile layout. If applicable, verify login, private file restrictions and restored content. Use only authorized test accounts and sample data. Never make private files public to pass a test.
+For a portfolio, event page or small gallery, start with a static site and relative asset paths. Keep an existing app's stack when supported. Sign-in, submissions and shared uploads need suitable server-side or platform services. Browser storage alone does not share data across devices.
 
-Report the actual link, what a visitor can see, what you verified and what the user should save before an update. Clearly flag any unverified checks. Do not promise free hosting, universal reachability, a permanent URL or permanent storage.
+- For a selection like “only these three photos”, start with a clean public folder. Check all included files against the approved list, including assets the page never links to. Keep viewing, uploading and deleting permissions separate.
+- Keep credentials, `.env`, `publish.config`, private exports and backups out of Git and public bundles. Only public settings belong in `env.config`. Use the host's private secret mechanism. Stop if required secrets cannot be supplied safely.
+- Before replacing a site with changing data, follow [the recovery checklist](references/data-durability.md). Identify what a reset would erase, export using the app's supported process, verify completeness independently and test restoration. Preserve the last verified copy. Stop on incomplete backup, failed sync or unresolved loss risk. For recurring updates requested by the user, see [the run checks](references/automation.md).
+
+## 4. Prepare and test
+
+Use [the packaging guide](references/publish-adaptations.md) for local files. If available, Python 3.11+ can run these optional commands relative to the installed skill directory. Use absolute input and output paths.
+
+- Static files — `python scripts/stage-site.py static PUBLIC_DIR NEW_DIR --zip SITE.zip`
+- Prebuilt Node layout — `python scripts/stage-site.py node PROJECT NEW_DIR`
+- For an approved set of public files add `--public-list APPROVED.json`. Both basic commands omit runtime data. Use the verified snapshot workflow for an app that restores from a seed.
+
+With no shell, use the native preview and publishing controls. For another stack use its supported build and deployment format. Test the actual output, asset paths, downloads, mobile layout and any applicable login or restore flow. State which checks were unavailable.
+
+## 5. Publish and verify
+
+Only act on explicit publication authorization for this audience and target. Use the reviewed version. Stop on failed or ambiguous results and investigate before retrying.
+
+Open the returned URL in a fresh visitor session or use an authorized account matching the intended audience. Check the page, an image or download, a deep-link refresh and any applicable private access restrictions. A successful owner preview or HTTP 200 on a login screen does not prove visitor access.
+
+Report the real URL or local artifact, who can open it, what you verified and any expiration, running-session or reset risk. Call out unverified access. Never promise free hosting, universal reachability or permanent storage.

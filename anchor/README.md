@@ -1,25 +1,38 @@
 # Anchor
 
-Create a small website or share an existing one through WorkBuddy.
+**Make a website your friends can open.**
 
-**做个能发给朋友的网站。** 适合个人作品、课程作业和小工具演示。需要 WorkBuddy 的轻量发布或发布应用能力。沙盒重建可能让网站回到上次成功发布的快照，请另存重要文件。
+[Download Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [Installation guide](GUIDE.md) · [Use without an installer](GUIDE.md#no-skill-installer)
 
-[Download the WorkBuddy ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/packages/anchor-workbuddy.zip) · [Guide](GUIDE.md) · [Agent instructions](SKILL.md)
+I started Anchor while building a website with an AI agent. Getting a page running on my computer was easy. The part I wanted to simplify was sending a friend a link that would actually open on theirs.
 
-### What would you like to do?
+Start with an idea, a few photos or a project that already runs. Anchor checks how your agent can share it, prepares just the files you want to show and tests the result as a visitor.
 
-| Goal | Try saying |
+## Try it
+
+> Use Anchor to make a small photography portfolio from the three photos I selected. Make it easy to browse on a phone. Show me a preview first.
+
+When you're ready to share it, try this.
+
+> Publish the reviewed version using a hosting option I already have. I want friends to open it without signing in. Do not start a paid plan or create a new account. Check that all three photos load for a visitor.
+
+## What kind of link will I get?
+
+| Available in your session | What Anchor can deliver |
 | --- | --- |
-| Start with an idea | “Use Anchor to make a mobile-friendly event page. Let me preview it first.” |
-| Share a local site | “Publish this website through WorkBuddy and check the link as a visitor.” |
-| Show selected files | “Add these two PDFs to my page. Check that visitors can read them and can't change them.” |
-| Update a site | “Check what could disappear on update. Verify a backup before changing anything live.” |
+| A built-in website or artifact publisher | A hosted page with the access settings your platform supports. |
+| An existing hosting connection | A deployment to the approved site, using the host's URL. |
+| A shareable sandbox preview | A temporary demo link, with any sign-in, session or expiry limits explained. |
+| Only local files and tools | A tested folder or static website ZIP, ready for a host. A public URL still needs a publisher. |
 
-The standard skill directory is `anchor/`. The downloadable WorkBuddy package adds host-specific display metadata. Hosting, quotas and access depend on your WorkBuddy account. Installing the instructions in another agent does not add a publishing service.
+You can use a platform-provided address without registering for Cloudflare or buying a domain. Your agent and host determine available features, access and cost. Anchor includes no hosting account or server.
 
-### If a link looks wrong
+## Before updating a site
 
-- **The address starts with `localhost`, `127.0.0.1` or `file:`.** This is a local preview. Ask to publish through the available WorkBuddy channel.
-- **Photos load only for you.** Check relative asset paths, browser-only storage and access permissions. Try the published link in a private window.
-- **A login or direct page refresh fails.** See the [packaging and proxy guide](references/publish-adaptations.md).
-- **Content disappeared after an update.** Preserve what is still accessible and review the [recovery checklist](references/data-durability.md) before publishing again.
+**The link can still work after the photos disappear.** Suppose you publish an album with three photos and upload a fourth later. If the new photo lives only on a temporary disk, a rebuild from the last published package can bring back just the first three. Keep originals and an independent backup.
+
+> Use Anchor to check what changed online. Verify that my new uploads can be restored before updating anything. Stop if the backup is incomplete.
+
+For demos and personal projects, this can be enough. For important records, use durable storage with a tested recovery process.
+
+[Agent instructions](SKILL.md) · [Publishing options](references/publishing.md) · [Backup and recovery](references/data-durability.md)

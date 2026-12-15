@@ -103,6 +103,7 @@ class AssetCheck(HTMLParser):
         super().__init__()
         self.base = "https://preview.invalid/" + quote(page)
         self.paths = paths
+        self.root_relative = 0
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -119,11 +120,14 @@ class AssetCheck(HTMLParser):
                     f"Local-only URL in HTML at line {line}. Include the asset in the site.")
             if tag == "base" and key == "href":
                 self.base = url.geturl()
+            if host == "preview.invalid" and raw.startswith("/") and not raw.startswith("//"):
+                self.root_relative += 1
+            path = unquote(url.path).lstrip("/")
             asset = (key in {"src", "poster"} and tag != "iframe"
                      or tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower().split()
-                     or tag == "a" and "download" in attrs)
+                     or tag == "a" and key == "href" and ("download" in attrs or Path(path).suffix))
             if self.paths is not None and asset and host == "preview.invalid":
-                require(unquote(url.path).lstrip("/") in self.paths,
+                require(path in self.paths,
                         f"Missing static asset in HTML at line {line}. Check the path and filename case.")
 
 
@@ -135,11 +139,14 @@ def check_pages(root, static, public_list):
         require(isinstance(approved, list) and all(isinstance(s, str) for s in approved)
                 and sorted(approved) == sorted(paths),
                 "Public files differ from the approved list. Review missing or extra files.")
+    root_relative = 0
     for name in paths:
         if name.lower().endswith((".html", ".htm")):
             parser = AssetCheck(name, paths if static else None)
             parser.feed((root / name).read_text(encoding="utf-8-sig"))
             parser.close()
+            root_relative += parser.root_relative
+    return root_relative
 
 
 def copy_verified(source, target, expected):

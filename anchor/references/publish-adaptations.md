@@ -1,6 +1,6 @@
-# Preparing a website for WorkBuddy
+# Prepare a website for a compatible host
 
-Choose the simplest route the project supports. Confirm the WorkBuddy capability is available and check its current schema. The optional local helper uses Python 3.11+ with no packages to install.
+Choose a [publishing route](publishing.md) that supports the project. The optional helper uses Python 3.11+ with no packages to install. Run it relative to the skill's own directory. If only native site-building tools are available, use the platform's preview and publishing controls directly. For other runtimes, preserve the existing build process and use the host's documented output format.
 
 ## Static pages
 
@@ -9,10 +9,14 @@ Use a clean public folder with `index.html` at its root. Include only the CSS, s
 For an optional checked copy, run this command from `anchor/`. Choose a new output folder outside the public folder.
 
 ```sh
-python scripts/stage-site.py static PUBLIC_DIR NEW_DIR
+python scripts/stage-site.py static PUBLIC_DIR NEW_DIR --zip SITE.zip
 ```
 
-The helper checks for the exact lowercase `index.html`, local-only URLs in HTML and missing literal static assets such as image sources and stylesheets. It does not follow remote links or evaluate CSS, JavaScript or dynamic routes. Preview over local HTTP. Test images and download links on a narrow screen. Use WorkBuddy's available lightweight or static publishing flow for the reviewed output. A page that stores uploads only in the viewer's browser cannot make them visible to other people.
+The optional `--zip` creates a separate website archive with `index.html` at its root. Choose a new ZIP path outside both folders. The archive contains exactly the staged website. Keep it separate from the ZIP that installs Anchor.
+
+The helper checks for the exact lowercase `index.html`, local-only URLs in HTML and missing literal static assets such as image sources, stylesheets and links to files with extensions. It does not follow remote links or evaluate CSS, JavaScript or dynamic routes.
+
+If `rootRelativeUrls` is nonzero, check the hosting path. Under a project URL such as `https://example.org/album/`, a link to `/photos/one.jpg` points outside the album. Use `photos/one.jpg` for a portable page in the album root. Preview over local HTTP using the intended base path. Test images and download links on a narrow screen. A page that stores uploads only in the viewer's browser cannot make them visible to other people.
 
 ## When only selected files should be visible
 
@@ -92,17 +96,10 @@ function checkBrowserWrite(request, configured) {
 
 Reject an untrusted browser origin. A custom header alone does not prove identity. Test real browser login with the public origin and confirm cross-site writes are rejected. Use a cookie jar that retains both gateway and application cookies, including when a cookie expiry contains a comma. See [OWASP guidance on origin validation](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#using-standard-headers-to-verify-origin).
 
-## WorkBuddy publishing
+## Deployment settings
 
-Use the available WorkBuddy Publish App interface. For a prebuilt Node deployment, the original project used the following settings. Follow the current tool schema and supply only the values that apply.
+For a host that accepts a prebuilt Node service, select the reviewed output folder and the tested Node version. For this layout use `node dist-server/server.mjs` as the start command and the host's assigned port. Skip the install step only if the bundle is self-contained. A source-based host may instead require the existing build command, dependency manifest and lockfile. Check the actual deployment inputs before proceeding.
 
-| Setting | Value |
-| --- | --- |
-| `directory` | Absolute path to the **reviewed staging directory** |
-| `language`, `port` | `node` and the tested port, for example `3000` |
-| `installCmd`, `startCmd` | Empty install command and `node dist-server/server.mjs` |
-| `appName`, `domainPrefix` | The intended app and approved identifier |
-| `updateExistingApp` | True only for an authorized update to the identified existing app |
-| `userAskedToPublish` | True only with actual publishing authorization |
+Use the existing target for an authorized update. Verify which action promotes a preview to production. Keep private staging files outside any public root. A host that serves all files as static downloads cannot safely run a server bundle with private data.
 
 After publishing, use the returned URL from a fresh browser session. Check the homepage, assets, a direct route refresh, a shared download and any applicable health and login flows. Verify access restrictions too. Use the site's actual routes. Record the exact verified version and keep the previous package for recovery.
