@@ -1,0 +1,13 @@
+# Local site configuration, credentials and private exports
+.env
+.env.*
+env.config
+publish.config
+*.pem
+*.key
+backups/
+seed-data/
+data-runtime/
+.anchor-*/
+__pycache__/
+*.py[cod]

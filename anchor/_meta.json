@@ -1,0 +1,16 @@
+{
+  "name": "anchor",
+  "version": "2.0.0",
+  "author": "coconut45666-sudo",
+  "license": "MIT",
+  "display_name": "Anchor 网站发布助手",
+  "display_name_en": "Anchor",
+  "description_zh": "用 WorkBuddy 做一个能发给朋友的网站，检查图片和文件能否打开，并在更新前提醒你保存可能丢失的内容。支持静态页面和单端口 Node.js 应用。",
+  "description_en": "Create and share a static site or a single-port Node.js app through WorkBuddy, check visitor access and prepare for sandbox resets.",
+  "category": "website-deployment",
+  "tags": ["workbuddy", "static-site", "node", "public-url", "beginner-friendly"],
+  "requires": [
+    "WorkBuddy lightweight publishing or Publish App (sites) for hosting",
+    "Python 3.11+ for optional local helpers"
+  ]
+}
