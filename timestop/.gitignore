@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.jsonl
+.local/
+build/
+Marketplace/
+.venv/
