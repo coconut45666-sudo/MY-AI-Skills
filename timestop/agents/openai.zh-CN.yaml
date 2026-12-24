@@ -1,0 +1,6 @@
+interface:
+  display_name: "TimeStop 时停"
+  short_description: "集中提问，保留选项，收到完整回答后再从已确认的进度继续"
+  default_prompt: "在当前对话使用 $timestop。集中提出所有必要问题并保留选项，等我答完后再继续。"
+policy:
+  allow_implicit_invocation: false
