@@ -1,0 +1,6 @@
+interface:
+  display_name: "TimeStop"
+  short_description: "Ask once, wait for all decisions and resume safely"
+  default_prompt: "Use $timestop in this conversation. Collect all blocking questions together and wait for my complete reply before doing more work."
+policy:
+  allow_implicit_invocation: false
