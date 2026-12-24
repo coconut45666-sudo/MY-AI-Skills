@@ -1,38 +1,40 @@
 # Anchor
 
-**Make a website your friends can open.**
+**Turn a local website into a link your friends can open.**
 
-[Download Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [Installation guide](GUIDE.md) · [Use without an installer](GUIDE.md#no-skill-installer)
+[Download Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [Install](GUIDE.md) · [Try without installing](GUIDE.md#no-skill-installer) · [Simplified Chinese](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/README.zh-CN.md)
 
-I started Anchor while building a website with an AI agent. Getting a page running on my computer was easy. The part I wanted to simplify was sending a friend a link that would actually open on theirs.
+I could get a page running on my computer. The hard part was knowing what a friend would see on theirs. Anchor gives your AI agent a way to check that last step.
 
-Start with an idea, a few photos or a project that already runs. Anchor checks how your agent can share it, prepares just the files you want to show and tests the result as a visitor.
+![Example with an existing host. Preview locally, approve the upload, then check the photo on a signed-out phone.](https://raw.githubusercontent.com/coconut45666-sudo/MY-AI-Skills/main/anchor/docs/visitor.svg)
 
-## Try it
+**Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
 
-> Use Anchor to make a small photography portfolio from the three photos I selected. Make it easy to browse on a phone. Show me a preview first.
+## Try it with one photo
 
-When you're ready to share it, try this.
+Save [Coast.jpg](https://raw.githubusercontent.com/coconut45666-sudo/coconut45666-sudo/main/art/Coast.jpg) or choose your own photo. Attach it to your agent and ask for a preview.
 
-> Publish the reviewed version using a hosting option I already have. I want friends to open it without signing in. Do not start a paid plan or create a new account. Check that all three photos load for a visitor.
+> Use Anchor to make a mobile-friendly page titled Afterglow. Include only the photo I attached. Show me a private preview and tell me who could open a shared link. Don’t publish yet.
 
-## What kind of link will I get?
+Happy with it? If you want a public link, give a separate instruction.
 
-| Available in your session | What Anchor can deliver |
-| --- | --- |
-| A built-in website or artifact publisher | A hosted page with the access settings your platform supports. |
-| An existing hosting connection | A deployment to the approved site, using the host's URL. |
-| A shareable sandbox preview | A temporary demo link, with any sign-in, session or expiry limits explained. |
-| Only local files and tools | A tested folder or static website ZIP, ready for a host. A public URL still needs a publisher. |
+> Publish the reviewed page using my existing host. No new accounts or paid plans. Check that a signed-out visitor can load the photo. If you can’t verify that, tell me why.
 
-You can use a platform-provided address without registering for Cloudflare or buying a domain. Your agent and host determine available features, access and cost. Anchor includes no hosting account or server.
+**Check it yourself.** Open the link in a private window. Tap the photo. A working home page can still hide a broken image or a login prompt.
 
-## Before updating a site
+<details>
+<summary><b>What if I only have a temporary preview?</b></summary>
 
-**The link can still work after the photos disappear.** Suppose you publish an album with three photos and upload a fourth later. If the new photo lives only on a temporary disk, a rebuild from the last published package can bring back just the first three. Keep originals and an independent backup.
+A sandbox link can expire, require login or stop when a session ends. Ask for a copy of the site. For a static host, upload the site ZIP with `index.html` at the root. The `anchor.zip` you installed contains instructions for your agent.
 
-> Use Anchor to check what changed online. Verify that my new uploads can be restored before updating anything. Stop if the backup is incomplete.
+[Compare publishing options](references/publishing.md) · [Prepare files](references/publish-adaptations.md)
 
-For demos and personal projects, this can be enough. For important records, use durable storage with a tested recovery process.
+</details>
 
-[Agent instructions](SKILL.md) · [Publishing options](references/publishing.md) · [Backup and recovery](references/data-durability.md)
+## Before updating a live site
+
+You published three photos and added a fourth online. A reset can restore the original three while the link still works. Keep an independent backup.
+
+> Use Anchor to verify that my latest uploads can be restored before updating anything. Stop if the backup is incomplete.
+
+[Backup and recovery](references/data-durability.md) · [Agent instructions](SKILL.md)

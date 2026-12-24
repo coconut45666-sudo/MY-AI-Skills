@@ -1,57 +1,58 @@
 # TimeStop 时停
 
-简体中文 · [English](README.md) · v2.0.0
-
-**让 Agent 集中提问，等你答完再继续。** 选择题和填空题可以放在同一张表单里。你也可以随时中断工作，核对已完成的进度，再回到原对话继续。
+**AI 一次问完，你答齐后再接着做。**
 
 <!-- downloads -->
 
-| 语言 | 介绍 | 使用说明 | 安装包 |
-| --- | --- | --- | --- |
-| English | [README](README.md) | [User guide](GUIDE.md) | [Download ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-en.zip) |
-| 简体中文 | [中文介绍](README.zh-CN.md) | [使用说明](GUIDE.zh-CN.md) | [下载中文安装包](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) |
+[下载中文 ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) · [English](README.md) · [安装指南](GUIDE.zh-CN.md) · [SHA-256 校验值](downloads/SHA256SUMS.txt) · v2.0.0
 
-[SHA-256 校验值](downloads/SHA256SUMS.txt) · [测试与限制](docs/TESTING.zh-CN.md)
-
-## 目录导航
-
-- **安装** · [Codex](adapters/codex/README.zh-CN.md) · [Claude Code](adapters/claude-code/README.zh-CN.md) · [中英文安装包](downloads/)
-- **使用** · [技能指令](SKILL.zh-CN.md) · [暂停与恢复](references/workflow.zh-CN.md)
-- **开发与验证** · [接入说明](docs/INTEGRATION.zh-CN.md) · [源码](scripts/) · [测试](tests/) · [打包脚本](maintenance/build_package.py)
-
-如果你克隆了仓库，可以在本目录运行 `python3 -B scripts/setup_codex.py --lang zh-CN` 启动中文 Codex 安装器。下载 ZIP 的 macOS 用户也可以使用包内的启动文件。
+![对话示例。AI 同时询问相册布局和标题，等你回复一张大图和海边的傍晚，再继续。](docs/images/reply.zh-CN.svg)
 
 <!-- /downloads -->
 
-只需安装一种语言。若要在已有 Codex 对话使用同步表单和暂停指令，请从[本地插件安装步骤](GUIDE.zh-CN.md)开始。只导入技能时，Agent 会以文字列题并结束本轮。
+## 找一条空闲对话试试
 
-## 试一试
+**选一个语言包即可。** 只想用文字提问，就[导入技能文件夹](GUIDE.zh-CN.md#只安装通用技能)。想在已有的 Codex 对话里使用表单和暂停指令，就装[本地插件](adapters/codex/README.zh-CN.md)。
 
-用 Agent 的技能管理器安装 `timestop` 文件夹，或把 [中文技能说明](SKILL.zh-CN.md)交给它。在已有的对话中发一条消息。
+> 使用时停。设计相册前，让我在一张大图和网格之间选一种布局，再问我相册标题。两题都答完再继续，先不要创建文件。
 
-> 使用时停。写报告前先让我在 PDF、HTML 里选择格式，再问我标题。两个问题都答完才继续。不要创建文件。
+文字模式下，AI 应该在本轮最后一条消息里写出 `【时停待答 2】`，然后列出两道编号题。用一条消息答完。
 
-支持同步表单时，会出现格式选项和标题输入框。只安装技能时，Agent 会在本轮最后一条消息中集中列出问题。在一条消息内分两行回答，例如 `1. PDF` 和 `2. 现场记录`。后续有问题时继续沿用这套方式。
+```text
+1. 一张大图
+2. 海边的傍晚
+```
 
-## 按宿主能力选择
+如果出现同步表单，试着把标题留空。工具应该等你补齐再返回。
 
-| 方式 | 等待时发生什么 | 能力边界 |
-| --- | --- | --- |
-| 只安装 Skill | 指导 Agent 用编号问题结束本轮。不用安装程序也能按文本流程使用。 | 没有强制拦截。部分回复、后台工作或自主续跑都可能触发新请求。 |
-| 同步 MCP 表单 | 答齐全部必填项才返回有效结果。选择题和开放题可以放在一起。 | 控制不了其他并行调用、提前返回的宿主、取消或超时。 |
-| Codex 本地插件 | 提供按对话生效的指令、手动停止记录、输入拦截和事件计数。 | 宿主没有交给本地钩子的弹窗、云端调度和已发出的生成都不受完整控制。 |
-| [应用接入请求控制器](docs/INTEGRATION.zh-CN.md) | 只要有一项暂停条件未解除，就拦住经过它的新模型请求。 | 已经放行的请求和绕开控制器的路径仍可能运行。 |
+**已经开工，想马上打断？** 点当前应用的**停止**按钮。回来先核实哪些操作已经完成，再在原对话中继续。单靠文字技能无法拦住已经发出的请求。
 
-要立即中断，请点宿主的**停止按钮**。回来后在原对话核实哪些操作已完成。Codex 适配器识别到明确的额度错误后，会拦住后续普通输入。重置后发送 `继续`。它不会购买额度、切换账号或在后台代发消息。
+<details>
+<summary><b>不同安装方式，到底能停住什么？</b></summary>
 
-## 怎么确认是否真的停了
+- **通用技能**让 AI 问完就结束本轮。只答一部分或应用自动续跑，都可能触发新请求。
+- **同步 MCP 表单**等必填项齐全才返回结果。其他并行调用、取消和超时仍由应用处理。
+- **[Codex 本地插件](adapters/codex/README.zh-CN.md)** 提供单个对话的暂停指令、输入检查和事件计数。它只能处理应用传给它的事件。确认额度耗尽后，等重置再发 `继续`。插件不会购买额度或预约重试。
+- **[应用请求控制器](docs/INTEGRATION.zh-CN.md)** 可以拦住经过它的新请求。已放行或绕开它的请求仍可能继续。
 
-在一次受控的 335 秒表单等待中，本地测试服务收到的**新增请求是 0 次**。另一次取消操作触发了 1 次模型收尾。异步工具被拒绝后，模型也可以再次请求。结论只覆盖实际测过的路径。界面上的计时或静止画面都不足以判断 token 消耗。
+</details>
 
-[只读核查工具](GUIDE.zh-CN.md#核查本地对话)可以统计指定 Codex 会话里的用量记录，不能核算账单。本项目不保存云端模型的内部推理现场。
+<details>
+<summary><b>等了 335 秒，AI 究竟有没有接着发请求？</b></summary>
 
-## 隐私和兼容性
+[受控测试](docs/TESTING.zh-CN.md)用了真实的 Codex 运行环境和预先写好响应的本地服务。表单等待 335 秒，服务收到 **0 次新增请求**。另一次测试取消了表单，随后收到 **1 次请求**。异步调用被拒绝后，模型也可能继续请求。
 
-基础技能是文本。可选的同步表单、钩子和请求控制器使用 Python 3.9 以上版本及标准库。表单程序不发起 HTTP 请求。钩子记录不含对话正文、回答或凭据。提交后的回答会交给当前 Agent。你主动交给请求控制器的检查点会在本机明文保存。
+[本地核查工具](GUIDE.zh-CN.md#核查本地对话)能统计记录里的事件和用量，无法核算账单，也无法恢复服务商内部的推理状态。
 
-已在 macOS 上用真实 Codex 运行时和本机预设响应服务测试。其他操作系统和 [Claude Code 适配器](adapters/claude-code/README.zh-CN.md)仍需对应宿主实测。另见 [Codex 接入指南](adapters/codex/README.zh-CN.md) 和 [MIT 许可证](../LICENSE)。
+</details>
+
+<details>
+<summary><b>隐私、兼容性与源码</b></summary>
+
+你提交的答案会交给当前智能体。本地钩子记录不含对话正文、答案或凭据。主动交给请求控制器保存的检查点会以明文留在本机。
+
+可选工具需要 Python 3.9 以上版本和 SQLite。已在 macOS 上测试 Codex 接入。其他系统和 [Claude Code](adapters/claude-code/README.zh-CN.md) 仍需在对应环境实测。
+
+[技能指令](SKILL.zh-CN.md) · [暂停与继续](references/workflow.zh-CN.md) · [源码](scripts/) · [测试](tests/) · [MIT 许可证](../LICENSE)
+
+</details>
