@@ -6,7 +6,9 @@
 
 [下载中文 ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) · [English](README.md) · [安装指南](GUIDE.zh-CN.md) · [SHA-256 校验值](downloads/SHA256SUMS.txt) · v2.0.0
 
-![对话示例。AI 同时询问相册布局和标题，等你回复一张大图和海边的傍晚，再继续。](docs/images/reply.zh-CN.svg)
+![时停的真实文字后备输出排版图：待答标记与两道问题。](docs/images/fallback-output.zh-CN.svg)
+
+这张图排版自[文字后备函数](scripts/questions.py)的布局与标题问题，**不是**运行中的智能体截图。[查看对话示意图](docs/images/reply.zh-CN.svg)。
 
 <!-- /downloads -->
 

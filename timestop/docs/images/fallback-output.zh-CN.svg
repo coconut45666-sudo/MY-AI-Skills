@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="365" viewBox="0 0 960 365" role="img" aria-label="TimeStop text fallback output">
+<rect width="960" height="365" fill="#ffffff"/>
+<rect x="1" y="1" width="958" height="363" fill="none" stroke="#cbd4d1" stroke-width="2"/>
+<text x="40" y="44" font-family="sans-serif" font-size="15" fill="#52605c">TIME STOP / TEXT FALLBACK</text>
+<text x="40" y="100" font-family="monospace" font-size="24" fill="#172422">【时停待答 2】</text>
+<text x="40" y="160" font-family="monospace" font-size="24" fill="#172422">1. 选哪种布局？  A) 一张大图  B) 网格</text>
+<text x="40" y="220" font-family="monospace" font-size="24" fill="#172422">2. 页面标题是什么？</text>
+<text x="40" y="280" font-family="monospace" font-size="24" fill="#172422">请在同一条消息中按题号逐行答完。</text>
+</svg>

@@ -64,8 +64,10 @@ class PackageTests(unittest.TestCase):
 
     def test_markdown_links_have_exact_paths(self):
         paths = {p.relative_to(ROOT).as_posix() for p in SKILL.rglob("*")}
-        paths.update({"LICENSE", "README.md", "anchor"})
-        for name in sorted(p for p in paths if p.endswith(".md")):
+        paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "timestop").rglob("*"))
+        paths.update({"LICENSE", "README.md", "README.zh-CN.md", "anchor", "timestop"})
+        for name in sorted(p for p in paths if p.endswith(".md") and
+                           (p.startswith("anchor/") or p in {"README.md", "README.zh-CN.md"})):
             content = (ROOT / name).read_text(encoding="utf8")
             for link in re.findall(r"\]\(([^)]+)\)", content):
                 if "/raw/refs/heads/main/" in link:
