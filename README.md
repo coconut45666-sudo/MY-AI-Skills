@@ -8,17 +8,17 @@ Two skills for beginners: **turn an AI-made page into a link friends can actuall
 
 You asked an AI to build a site. It shows you `localhost`, a login-only preview or a folder of files; your friend cannot open that. [Anchor](anchor/) tells the agent to find an available publisher (which need not be Cloudflare), prepare only approved public files, and—**with your permission**—publish and check the resulting link as a signed-out visitor. It cannot provide a host, account or public URL by itself.
 
-[![Animated walkthrough: Anchor finds a sharing route without Cloudflare, prepares a website ZIP, rejects a private file, and checks the host link](anchor/docs/anchor-actions.gif)](anchor/README.md)
+<a href="anchor/README.md"><img src="anchor/docs/anchor-sample.gif" width="420" alt="Actual local sample: open the photo page in a mobile browser and tap the full-size image"></a>
 
-The animation illustrates the **skill workflow** and replays **actual local packaging results**, not an agent recording or a public deployment. The [sample page](anchor/examples/photo-page/) is the *input*, not proof of Anchor's publishing ability. [Try the checks](anchor/README.md#try-the-checks) or [view the local mobile capture](anchor/docs/photo-page-mobile.png).
+A **recording of the bundled page running locally**: the photo opens in the browser. This is a sample of the page Anchor can prepare, **not** a recording of the skill finding a host or publishing it. No public link was created; it does not prove that a friend can access the page. [Try local staging and rejection checks](anchor/README.md#try-the-checks).
 
 ## TimeStop · Do not keep requesting tokens while waiting for me
 
 [TimeStop](timestop/) addresses the frustrating loop where an AI asks for your choice but keeps working or asking one question at a time, wasting model requests. It batches the questions and finishes its turn; a compatible synchronous form or application gate can hold **routed** model requests until you answer. This can prevent avoidable *new* token use, but cannot stop thinking or work already in flight or guarantee a zero bill.
 
-[![Animated replay: TimeStop asks two questions, rejects an incomplete answer, and accepts a complete one](timestop/docs/images/timestop-actions.gif)](timestop/README.md)
+[![Actual isolated TimeStop form sample: two questions, missing title, then continued work](timestop/docs/images/timestop-sample.gif)](timestop/README.md)
 
-The animation replays the [fallback function](timestop/scripts/questions.py) and [local gate](timestop/scripts/gate.py); it is **not** a live agent recording. In a separate [isolated Codex test](timestop/docs/TESTING.md), a form wait of 335 seconds produced zero new requests at the scripted local provider. A text skill alone cannot guarantee that other host actions stop. [Try the two-question flow](timestop/README.md#try-it-in-an-idle-chat).
+The recording uses a **local test client** connected to Codex app-server and TimeStop's MCP form. One question is left blank; no new scripted-provider request arrives until the missing answer is given. It is not native Codex UI or a live account/billing measurement, and it does not control unrelated host actions. [Reproduce the test](timestop/README.md#reproduce-the-local-form-sample).
 
 <details>
 <summary><b>Try them together with one picture</b></summary>

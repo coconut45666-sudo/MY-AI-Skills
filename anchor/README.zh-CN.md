@@ -6,9 +6,9 @@
 
 AI 做出网站却只给我 `localhost` 或只能自己看的预览，朋友仍然没有可打开的链接。Anchor 让智能体寻找当前可用的发布方式，不强制使用 Cloudflare；检查公开文件，先征求发布授权，再核对访客实际看到的结果。
 
-![流程动图：不用 Cloudflare 寻找分享方式、打包网站、拒绝 .env 并检查托管链接](docs/anchor-actions.zh-CN.gif)
+<img src="docs/anchor-sample.gif" width="420" alt="真实本地浏览器录像：手机尺寸预览 Afterglow 页面，点击打开原图">
 
-动图包含**智能体工作流程示意**和**本地打包脚本结果**，不是智能体或公开部署的录像。它展示只含两个文件的网站 ZIP，以及 `.env` 被拒绝的结果。[手机预览截图](docs/photo-page-mobile.png)只说明[示例输入网页](examples/photo-page/)在本地能打开，不能证明访客能访问。[查看访客检查流程](docs/visitor.zh-CN.svg)。
+这是**仓库自带网页的本地实录**，不是 AI 使用技能、寻找托管方式或公开发布的录像。它只能证明示例页和图片在本地能打开，**不能**证明已有可分享链接或未登录访客能访问。[看静态截图](docs/photo-page-mobile.png)与[访客检查流程](docs/visitor.zh-CN.svg)。
 
 **链接由托管服务提供。** Anchor 本身不提供服务器。谁能看、能用多久、是否收费，都取决于所用平台。只有本地工具时，可以先拿到预览、网站文件夹或待上传的 ZIP。
 

@@ -23,7 +23,7 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(STANDARD) as standard:
             paths = standard.namelist()
             self.assertIn("anchor/LICENSE", paths)
-            self.assertIn("anchor/docs/anchor-actions.gif", paths)
+            self.assertIn("anchor/docs/anchor-sample.gif", paths)
             for name in paths:
                 self.assertEqual(Path(name).parts[0], "anchor")
                 self.assertFalse(set(Path(name).parts) & {
@@ -36,7 +36,8 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(STANDARD) as archive:
             readme = archive.read("anchor/README.md").decode("utf8")
             paths = set(archive.namelist())
-            for link in re.findall(r"\]\(([^)]+)\)", readme):
+            for link in re.findall(r"\]\(([^)]+)\)|src=\"([^\"]+)\"", readme):
+                link = next(part for part in link if part)
                 if link.startswith(("https://", "#")):
                     continue
                 self.assertIn("anchor/" + link.split("#", 1)[0], paths,

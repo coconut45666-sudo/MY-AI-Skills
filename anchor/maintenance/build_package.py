@@ -11,7 +11,7 @@ RESOURCES = (
     "SKILL.md",
     "GUIDE.md",
     "README.md",
-    "docs/anchor-actions.gif",
+    "docs/anchor-sample.gif",
     "references/automation.md",
     "references/data-durability.md",
     "references/publish-adaptations.md",

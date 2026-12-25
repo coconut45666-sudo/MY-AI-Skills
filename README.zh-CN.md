@@ -8,17 +8,17 @@
 
 AI 做出网页后却只给你 `localhost`、登录才能看的预览或一个文件夹，朋友仍打不开。[Anchor](anchor/README.zh-CN.md)让智能体先找可用的发布方式（**不要求 Cloudflare**），只打包你允许公开的文件；获得授权后再发布、用未登录访客身份检查链接。它不能凭空提供托管、账号或公网地址。
 
-[![动图演示：Anchor 不依赖 Cloudflare 寻找分享方式、打包网站、拒绝私密文件，并验证托管链接](anchor/docs/anchor-actions.zh-CN.gif)](anchor/README.zh-CN.md)
+<a href="anchor/README.zh-CN.md"><img src="anchor/docs/anchor-sample.gif" width="420" alt="本地实录：手机视口打开示例网页并点开原图"></a>
 
-动图是**技能流程示意**加**实际本地打包脚本结果**，不是智能体或公开部署的录像。[示例网页](anchor/examples/photo-page/)只是*输入*，不能证明 Anchor 的发布能力。[自己复现打包与拦截](anchor/README.zh-CN.md#自己复现检查)，或[查看本地手机预览截图](anchor/docs/photo-page-mobile.png)。
+这段是**仓库自带网页的本地浏览器实录**，照片能在浏览器打开。它只展示 Anchor 可准备的网页样本，**没有录到技能寻找托管或发布**，也没有生成公网链接；不能证明朋友能访问。[复现本地打包与拦截](anchor/README.zh-CN.md#自己复现检查)。
 
 ## 时停 · 问我问题时，别继续消耗 token
 
 AI 问你问题时还在继续干活或一道一道追问，就可能白白消耗模型请求。[时停](timestop/README.zh-CN.md)让它一次问齐并结束本轮；兼容的同步表单或应用请求控制器可以在答齐前拦住**经过它们**的新模型请求。这能避免部分新的 token 消耗，不能停止已经发出的推理/调用，也不能承诺账单为零。
 
-[![动图演示：时停一次问两题，缺少答案时拒绝放行，答齐后放行](timestop/docs/images/timestop-actions.zh-CN.gif)](timestop/README.zh-CN.md)
+[![真实隔离表单示例：一次提问、漏答仍等待、答齐后继续](timestop/docs/images/timestop-sample.gif)](timestop/README.zh-CN.md)
 
-动图重放[文字后备函数](timestop/scripts/questions.py)与[本地请求控制器](timestop/scripts/gate.py)，**不是线上智能体实录**。另一次[隔离 Codex 测试](timestop/docs/TESTING.zh-CN.md)里，表单等待 335 秒期间，本地模拟服务收到零次新增请求。纯文字技能无法保证宿主的其他操作都停止。[亲自试一次提问流程](timestop/README.zh-CN.md#找一条空闲对话试试)。
+动图录制的是连接 Codex app-server 与时停 MCP 表单的**本地测试客户端**：漏答时模拟服务没有收到新请求，补齐后才继续。界面不是 Codex 原生界面，也不是线上账号或账单测试；宿主其他操作不受此表单控制。[复现本地示例](timestop/README.zh-CN.md#复现本地表单示例)。
 
 <details>
 <summary><b>拿一张图片，把两个技能串起来试试</b></summary>

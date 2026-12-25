@@ -6,9 +6,9 @@
 
 An AI can build a site and show you `localhost` or a private preview—but your friends still have no link they can open. Anchor guides the agent to find an available sharing route without requiring a Cloudflare account, prepare the public files, ask before publishing, and check the actual visitor experience.
 
-![Animated walkthrough: a beginner asks for a shareable site without Cloudflare; Anchor checks a publisher, packages approved files, rejects .env and verifies the host link](docs/anchor-actions.gif)
+<img src="docs/anchor-sample.gif" width="420" alt="Real browser recording: the local Afterglow sample at mobile width, then the full-size photo opens">
 
-The animation **illustrates the agent workflow** and replays the **local packaging helper** results; it is not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/photo-page-mobile.png) is only a browser view of the [sample input page](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/visitor.svg).
+This is the **actual bundled page in a local browser**, not an AI session, a host-selection step or a public deployment. It shows what a prepared page looks like and that its photo opens locally; it does **not** establish a shareable link or signed-out visitor access. [See the static capture](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/photo-page-mobile.png) and [visitor-check workflow](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/visitor.svg).
 
 **Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
 

@@ -6,11 +6,22 @@
 
 [下载中文 ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) · [English](README.md) · [安装指南](GUIDE.zh-CN.md) · [SHA-256 校验值](downloads/SHA256SUMS.txt) · v2.0.0
 
-![本地流程动图：时停一次问两题，缺少答案时可选的请求控制器拒绝放行，答齐后放行](docs/images/timestop-actions.zh-CN.gif)
+![隔离本地测试客户端实录：两题同问，漏答标题仍等待，补齐后继续](docs/images/timestop-sample.gif)
 
-动图重放[文字后备函数](scripts/questions.py)和可选的[应用请求控制器](scripts/gate.py)，**不是运行中智能体的录像**。等待期间可以拦住受支持路径上的*新*请求，但不能停止已发出的推理；光看等待时间也不能证明零 token 使用或零费用。控制器只能拦截经过它的请求；纯文字技能无法强制宿主暂停。[查看准确的文字输出](docs/images/fallback-output.zh-CN.svg)及[隔离 Codex 测试结果](docs/TESTING.zh-CN.md)。
+实录界面是连接**真实 Codex app-server 与时停 MCP 表单的本地测试客户端**，模型服务是预设响应的回环模拟服务。漏答标题时仍为一次请求，补齐后才继续并增加到两次。这**不是 Codex 原生界面、线上账号或账单测试**；不能停止已发出的推理或宿主的其他操作。[查看准确的文字输出](docs/images/fallback-output.zh-CN.svg)及[隔离测试结果](docs/TESTING.zh-CN.md)。
 
 <!-- /downloads -->
+
+## 复现本地表单示例
+
+需要支持插件的本机 Codex CLI 和 Python 3.11+。在仓库根目录执行以下命令，使用一次性测试配置，不登录个人账号：
+
+```sh
+python3 timestop/scripts/package_plugin.py --out timestop/build/sample-market
+TS_MARKETPLACE="$PWD/timestop/build/sample-market" python3 timestop/tests/sample_form.py
+```
+
+打开 `http://127.0.0.1:8767/`，只选版式而不填标题，表单会只追问缺少的标题；填完才向本地模拟服务再发送一次请求。客户端只监听本机回环地址；要重新演示，重启命令。
 
 ## 找一条空闲对话试试
 
