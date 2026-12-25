@@ -1,14 +1,12 @@
 # Anchor
 
-**让新手不配置 Cloudflare，也能尝试把 AI 做的网页分享给朋友。**
+**把电脑上能看的网页，变成朋友也能打开的链接。**
 
 [下载 Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [安装](#安装) · [English](README.md)
 
-AI 做出网站却只给我 `localhost` 或只能自己看的预览，朋友仍然没有可打开的链接。Anchor 让智能体寻找当前可用的发布方式，不强制使用 Cloudflare；检查公开文件，先征求发布授权，再核对访客实际看到的结果。
+我用 AI 做网站时，在自己电脑上看到页面并不难。麻烦的是把链接发过去以后，朋友到底能看到什么？Anchor 把这一步也交给 AI 检查。
 
-![流程动图：不用 Cloudflare 寻找分享方式、打包网站、拒绝 .env 并检查托管链接](docs/anchor-actions.zh-CN.gif)
-
-动图包含**智能体工作流程示意**和**本地打包脚本结果**，不是智能体或公开部署的录像。它展示只含两个文件的网站 ZIP，以及 `.env` 被拒绝的结果。[手机预览截图](docs/photo-page-mobile.png)只说明[示例输入网页](examples/photo-page/)在本地能打开，不能证明访客能访问。[查看访客检查流程](docs/visitor.zh-CN.svg)。
+![使用已有托管服务的示例。先在本地预览，经你确认后发布，再用未登录的手机浏览器查看照片。](docs/visitor.zh-CN.svg)
 
 **链接由托管服务提供。** Anchor 本身不提供服务器。谁能看、能用多久、是否收费，都取决于所用平台。只有本地工具时，可以先拿到预览、网站文件夹或待上传的 ZIP。
 
@@ -18,23 +16,11 @@ AI 做出网站却只给我 `localhost` 或只能自己看的预览，朋友仍�
 
 没有技能安装入口，也可以把 [SKILL.md](SKILL.md) 和用到的参考文件交给能处理文件的 AI。它能做什么仍取决于现有工具和权限。
 
-## 自己复现检查
-
-用 Python 3.11 以上版本，把[自带示例网页](examples/photo-page/)复制到 `PUBLIC_DIR`，准备只含 `index.html` 和 `coast.jpg` 的 `APPROVED.json`：
-
-```sh
-python3 anchor/scripts/stage-site.py static PUBLIC_DIR NEW_OUTPUT --public-list APPROVED.json --zip SITE.zip
-```
-
-成功时输出 `staged: true`、`files: 2`、`zipCreated: true`；ZIP 只含上述两个文件。再往 `PUBLIC_DIR` 加 `.env`，换一组**新的输出路径**重试：脚本会报 `Private or unsupported file in selected content`，不会生成 ZIP。这只是本地安全检查，**不能**证明陌生访客可以打开发布后的链接。[查看完整打包规则](references/publish-adaptations.md)。
-
 ## 用一张图试试
 
-保存 [coast.jpg](examples/photo-page/coast.jpg) 或选一张自己的照片，附在对话里，先发这段话。
+保存 [Coast.jpg](https://raw.githubusercontent.com/coconut45666-sudo/coconut45666-sudo/main/art/Coast.jpg) 或选一张自己的照片，附在对话里，先发这段话。
 
 > 用 Anchor 做一个适合手机看的《海边的傍晚》页面，只用我附上的这张图。先给我私下预览，告诉我如果分享，谁能打开。暂时别发布。
-
-不装技能也能复现：在仓库根目录执行 `python3 -m http.server 8000 --directory anchor/examples/photo-page`，打开 `http://localhost:8000/`。Anchor 的可选打包与验证脚本需要 Python 3.11 或更新版本；HTML 页面本身不需要 Python。[查看完整的两文件示例](examples/photo-page/)。
 
 确认满意，而且愿意公开，再单独授权发布。
 

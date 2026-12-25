@@ -1,14 +1,12 @@
 # TimeStop 时停
 
-**AI 等你回答时，不要继续发模型请求、浪费 token。**
+**AI 一次问完，你答齐后再接着做。**
 
 <!-- downloads -->
 
 [下载中文 ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) · [English](README.md) · [安装指南](GUIDE.zh-CN.md) · [SHA-256 校验值](downloads/SHA256SUMS.txt) · v2.0.0
 
-![本地流程动图：时停一次问两题，缺少答案时可选的请求控制器拒绝放行，答齐后放行](docs/images/timestop-actions.zh-CN.gif)
-
-动图重放[文字后备函数](scripts/questions.py)和可选的[应用请求控制器](scripts/gate.py)，**不是运行中智能体的录像**。等待期间可以拦住受支持路径上的*新*请求，但不能停止已发出的推理；光看等待时间也不能证明零 token 使用或零费用。控制器只能拦截经过它的请求；纯文字技能无法强制宿主暂停。[查看准确的文字输出](docs/images/fallback-output.zh-CN.svg)及[隔离 Codex 测试结果](docs/TESTING.zh-CN.md)。
+![对话示例。AI 同时询问相册布局和标题，等你回复一张大图和海边的傍晚，再继续。](docs/images/reply.zh-CN.svg)
 
 <!-- /downloads -->
 

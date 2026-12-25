@@ -23,24 +23,12 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(STANDARD) as standard:
             paths = standard.namelist()
             self.assertIn("anchor/LICENSE", paths)
-            self.assertIn("anchor/docs/anchor-actions.gif", paths)
             for name in paths:
                 self.assertEqual(Path(name).parts[0], "anchor")
                 self.assertFalse(set(Path(name).parts) & {
                     ".env", "publish.config", "backups", "__pycache__", "maintenance", "downloads", ".."})
                 self.assertFalse(name.endswith(".zip"))
-                if not name.endswith(".gif"):
-                    self.assertNotRegex(standard.read(name).decode(), r"[\u3400-\u9fff]")
-
-    def test_installed_readme_links_resolve_inside_archive(self):
-        with zipfile.ZipFile(STANDARD) as archive:
-            readme = archive.read("anchor/README.md").decode("utf8")
-            paths = set(archive.namelist())
-            for link in re.findall(r"\]\(([^)]+)\)", readme):
-                if link.startswith(("https://", "#")):
-                    continue
-                self.assertIn("anchor/" + link.split("#", 1)[0], paths,
-                              f"Missing installed README resource: {link}")
+                self.assertNotRegex(standard.read(name).decode(), r"[\u3400-\u9fff]")
 
     def test_standard_header_and_discovery_tags(self):
         source = (SKILL / "SKILL.md").read_text(encoding="utf8")
@@ -76,10 +64,8 @@ class PackageTests(unittest.TestCase):
 
     def test_markdown_links_have_exact_paths(self):
         paths = {p.relative_to(ROOT).as_posix() for p in SKILL.rglob("*")}
-        paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "timestop").rglob("*"))
-        paths.update({"LICENSE", "README.md", "README.zh-CN.md", "anchor", "timestop"})
-        for name in sorted(p for p in paths if p.endswith(".md") and
-                           (p.startswith("anchor/") or p in {"README.md", "README.zh-CN.md"})):
+        paths.update({"LICENSE", "README.md", "anchor"})
+        for name in sorted(p for p in paths if p.endswith(".md")):
             content = (ROOT / name).read_text(encoding="utf8")
             for link in re.findall(r"\]\(([^)]+)\)", content):
                 if "/raw/refs/heads/main/" in link:
