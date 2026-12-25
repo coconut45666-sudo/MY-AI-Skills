@@ -12,7 +12,7 @@
 **[Anchor](anchor/README.zh-CN.md) · 网页做好了，怎么发给朋友？**<br>
 只打包你选中的文件，用已有的托管服务发布，再从访客的角度检查链接。暂时没有托管服务，也能先看本地预览。[安装 Anchor](anchor/README.zh-CN.md#安装)
 
-<img src="anchor/docs/anchor-sample.gif" width="420" alt="Anchor 本地示例：手机尺寸打开网页和照片；未发布公网链接">
+<img src="anchor/docs/anchor-sample.zh-CN.gif" width="740" alt="Anchor 示例：访客用无痕浏览器打开 GitHub Pages 链接">
 
 **[时停](timestop/README.zh-CN.md) · AI 能先问完再动手吗？**<br>
 把需要你拍板的事放在一起问，等你一次答完，再在原对话继续。只装基础技能就能用文字提问。[选择安装方式](timestop/GUIDE.zh-CN.md)
