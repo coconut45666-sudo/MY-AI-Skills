@@ -8,13 +8,13 @@ An AI can build a site and show you `localhost` or a private preview—but your 
 
 ![Animated walkthrough: a beginner asks for a shareable site without Cloudflare; Anchor checks a publisher, packages approved files, rejects .env and verifies the host link](docs/anchor-actions.gif)
 
-The animation **illustrates the agent workflow** and replays the **local packaging helper** results; it is not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](docs/photo-page-mobile.png) is only a browser view of the [sample input page](examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](docs/visitor.svg).
+The animation **illustrates the agent workflow** and replays the **local packaging helper** results; it is not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/photo-page-mobile.png) is only a browser view of the [sample input page](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/visitor.svg).
 
 **Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
 
 ## Try the checks
 
-With Python 3.11+ and the [bundled photo page](examples/photo-page/), run the staging helper on a copy of that page and supply a JSON public-file list containing `index.html` and `coast.jpg`:
+With Python 3.11+ and the [repository photo page](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/), run the staging helper on a copy of that page and supply a JSON public-file list containing `index.html` and `coast.jpg`:
 
 ```sh
 python3 anchor/scripts/stage-site.py static PUBLIC_DIR NEW_OUTPUT --public-list APPROVED.json --zip SITE.zip
