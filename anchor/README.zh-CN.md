@@ -1,14 +1,14 @@
 # Anchor
 
-**把电脑上能看的网页，变成朋友也能打开的链接。**
+**让新手不配置 Cloudflare，也能尝试把 AI 做的网页分享给朋友。**
 
 [下载 Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [安装](#安装) · [English](README.md)
 
-我用 AI 做网站时，在自己电脑上看到页面并不难。麻烦的是把链接发过去以后，朋友到底能看到什么？Anchor 把这一步也交给 AI 检查。
+AI 做出网站却只给我 `localhost` 或只能自己看的预览，朋友仍然没有可打开的链接。Anchor 让智能体寻找当前可用的发布方式，不强制使用 Cloudflare；检查公开文件，先征求发布授权，再核对访客实际看到的结果。
 
-![本地流程动图：两个获准公开的文件打包成网站 ZIP；混入 .env 后打包被拦截](docs/anchor-actions.zh-CN.gif)
+![流程动图：不用 Cloudflare 寻找分享方式、打包网站、拒绝 .env 并检查托管链接](docs/anchor-actions.zh-CN.gif)
 
-动图重放**本地打包脚本**，不是智能体或公开部署的录像。它展示只含两个文件的网站 ZIP，以及 `.env` 被拒绝的结果。[手机预览截图](docs/photo-page-mobile.png)只说明[示例输入网页](examples/photo-page/)在本地能打开，不能证明访客能访问。[查看访客检查流程](docs/visitor.zh-CN.svg)。
+动图包含**智能体工作流程示意**和**本地打包脚本结果**，不是智能体或公开部署的录像。它展示只含两个文件的网站 ZIP，以及 `.env` 被拒绝的结果。[手机预览截图](docs/photo-page-mobile.png)只说明[示例输入网页](examples/photo-page/)在本地能打开，不能证明访客能访问。[查看访客检查流程](docs/visitor.zh-CN.svg)。
 
 **链接由托管服务提供。** Anchor 本身不提供服务器。谁能看、能用多久、是否收费，都取决于所用平台。只有本地工具时，可以先拿到预览、网站文件夹或待上传的 ZIP。
 

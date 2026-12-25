@@ -2,19 +2,19 @@
 
 [English](README.md) · [MIT 许可证](LICENSE)
 
-这两个技能针对 AI 工作流程里容易失控的两步：**网页链接发出去后别人能否真的打开**，以及**智能体开始执行前，你能否先把决定答齐**。都可以先在本地试用。
+这两个技能是为新手做的：**不配置 Cloudflare，也能让 AI 寻找朋友真正能打开的网页链接**；**AI 问你问题时，不再一边等一边继续发模型请求、浪费 token**。实际效果取决于宿主的工具与权限，本地示例无需付费服务。
 
-## Anchor · 先检查，再打包和分享
+## Anchor · 不配置 Cloudflare，也能把网页分享给朋友
 
-网页在自己电脑上能打开，不等于别人能看到。[Anchor](anchor/README.zh-CN.md)协助智能体筛选允许公开的文件、准备验证过的网站 ZIP；**获得你的发布授权且已有托管平台时**，再检查未登录访客能否打开链接。它本身不提供托管。
+AI 做出网页后却只给你 `localhost`、登录才能看的预览或一个文件夹，朋友仍打不开。[Anchor](anchor/README.zh-CN.md)让智能体先找可用的发布方式（**不要求 Cloudflare**），只打包你允许公开的文件；获得授权后再发布、用未登录访客身份检查链接。它不能凭空提供托管、账号或公网地址。
 
-[![动图演示：Anchor 将两份获准公开的文件打包为网站 ZIP，并拒绝混入的私密 .env 文件](anchor/docs/anchor-actions.zh-CN.gif)](anchor/README.zh-CN.md)
+[![动图演示：Anchor 不依赖 Cloudflare 寻找分享方式、打包网站、拒绝私密文件，并验证托管链接](anchor/docs/anchor-actions.zh-CN.gif)](anchor/README.zh-CN.md)
 
-动图重放的是**实际本地打包脚本的结果**，不是智能体或公开部署的录像。[示例网页](anchor/examples/photo-page/)只是*输入*，不能证明 Anchor 的发布能力。[自己复现打包与拦截](anchor/README.zh-CN.md#自己复现检查)，或[查看本地手机预览截图](anchor/docs/photo-page-mobile.png)。
+动图是**技能流程示意**加**实际本地打包脚本结果**，不是智能体或公开部署的录像。[示例网页](anchor/examples/photo-page/)只是*输入*，不能证明 Anchor 的发布能力。[自己复现打包与拦截](anchor/README.zh-CN.md#自己复现检查)，或[查看本地手机预览截图](anchor/docs/photo-page-mobile.png)。
 
-## 时停 · 决定答齐，才能继续
+## 时停 · 问我问题时，别继续消耗 token
 
-[时停](timestop/README.zh-CN.md)让智能体一次问齐相关问题。纯文字技能让本轮回复结束；可选的应用请求控制器则能在答案齐全之前拒绝**经过它**的新模型请求。
+AI 问你问题时还在继续干活或一道一道追问，就可能白白消耗模型请求。[时停](timestop/README.zh-CN.md)让它一次问齐并结束本轮；兼容的同步表单或应用请求控制器可以在答齐前拦住**经过它们**的新模型请求。这能避免部分新的 token 消耗，不能停止已经发出的推理/调用，也不能承诺账单为零。
 
 [![动图演示：时停一次问两题，缺少答案时拒绝放行，答齐后放行](timestop/docs/images/timestop-actions.zh-CN.gif)](timestop/README.zh-CN.md)
 

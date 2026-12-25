@@ -1,14 +1,14 @@
 # Anchor
 
-**Turn a local website into a link your friends can open.**
+**Help a beginner share an AI-made website without setting up Cloudflare.**
 
 [Download Anchor](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/anchor/downloads/anchor.zip) · [Install](GUIDE.md) · [Try without installing](GUIDE.md#no-skill-installer) · [Simplified Chinese](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/README.zh-CN.md)
 
-I could get a page running on my computer. The hard part was knowing what a friend would see on theirs. Anchor gives your AI agent a way to check that last step.
+An AI can build a site and show you `localhost` or a private preview—but your friends still have no link they can open. Anchor guides the agent to find an available sharing route without requiring a Cloudflare account, prepare the public files, ask before publishing, and check the actual visitor experience.
 
-![Animated local replay: approved files become a website ZIP; adding .env stops packaging before a ZIP is created](docs/anchor-actions.gif)
+![Animated walkthrough: a beginner asks for a shareable site without Cloudflare; Anchor checks a publisher, packages approved files, rejects .env and verifies the host link](docs/anchor-actions.gif)
 
-The animation replays the **local packaging helper**, not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](docs/photo-page-mobile.png) is only a browser view of the [sample input page](examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](docs/visitor.svg).
+The animation **illustrates the agent workflow** and replays the **local packaging helper** results; it is not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](docs/photo-page-mobile.png) is only a browser view of the [sample input page](examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](docs/visitor.svg).
 
 **Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
 

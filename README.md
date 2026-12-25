@@ -2,19 +2,19 @@
 
 [简体中文](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/README.zh-CN.md) · [MIT License](LICENSE)
 
-Two small skills for the parts of an AI workflow that fail at the handoff: **knowing if a visitor can actually open your page** and **getting your decisions before the agent starts work**. Neither requires a paid service to try locally.
+Two skills for beginners: **turn an AI-made page into a link friends can actually open without setting up Cloudflare**, and **keep an AI from continuing to request model work while it waits for your answers**. Both depend on the capabilities of the agent and its host; try the local examples without a paid service.
 
-## Anchor · From selected files to a safe shareable bundle
+## Anchor · A friend can open the link, without Cloudflare setup
 
-A local screenshot only proves the page renders on your machine. [Anchor](anchor/) helps an agent check which files may be published, prepare a verified ZIP, and—**only with your approval and a host you already use**—check the resulting link as a signed-out visitor. It does not host anything itself.
+You asked an AI to build a site. It shows you `localhost`, a login-only preview or a folder of files; your friend cannot open that. [Anchor](anchor/) tells the agent to find an available publisher (which need not be Cloudflare), prepare only approved public files, and—**with your permission**—publish and check the resulting link as a signed-out visitor. It cannot provide a host, account or public URL by itself.
 
-[![Animated replay: Anchor stages two approved files into a website ZIP, then refuses a private .env file](anchor/docs/anchor-actions.gif)](anchor/README.md)
+[![Animated walkthrough: Anchor finds a sharing route without Cloudflare, prepares a website ZIP, rejects a private file, and checks the host link](anchor/docs/anchor-actions.gif)](anchor/README.md)
 
-The animation replays the **actual local packaging helper**, not a recording of an agent or a public deployment. The [sample page](anchor/examples/photo-page/) is the *input*, not proof of Anchor's publishing ability. [Try the checks](anchor/README.md#try-the-checks) or [view the local mobile capture](anchor/docs/photo-page-mobile.png).
+The animation illustrates the **skill workflow** and replays **actual local packaging results**, not an agent recording or a public deployment. The [sample page](anchor/examples/photo-page/) is the *input*, not proof of Anchor's publishing ability. [Try the checks](anchor/README.md#try-the-checks) or [view the local mobile capture](anchor/docs/photo-page-mobile.png).
 
-## TimeStop · Collect decisions before work continues
+## TimeStop · Do not keep requesting tokens while waiting for me
 
-[TimeStop](timestop/) asks related questions together. The text-only skill ends its turn; the optional application gate can refuse new model requests **routed through it** until all required answers are valid.
+[TimeStop](timestop/) addresses the frustrating loop where an AI asks for your choice but keeps working or asking one question at a time, wasting model requests. It batches the questions and finishes its turn; a compatible synchronous form or application gate can hold **routed** model requests until you answer. This can prevent avoidable *new* token use, but cannot stop thinking or work already in flight or guarantee a zero bill.
 
 [![Animated replay: TimeStop asks two questions, rejects an incomplete answer, and accepts a complete one](timestop/docs/images/timestop-actions.gif)](timestop/README.md)
 
