@@ -11,7 +11,6 @@ RESOURCES = (
     "SKILL.md",
     "GUIDE.md",
     "README.md",
-    "docs/anchor-sample.gif",
     "references/automation.md",
     "references/data-durability.md",
     "references/publish-adaptations.md",
@@ -23,7 +22,7 @@ RESOURCES = (
 
 def contents():
     for relative in RESOURCES:
-        yield "anchor/" + relative, (SKILL / relative).read_bytes()
+        yield "anchor/" + relative, (SKILL / relative).read_text(encoding="utf8").encode()
     yield "anchor/LICENSE", (SKILL.parent / "LICENSE").read_text(encoding="utf8").encode()
 
 

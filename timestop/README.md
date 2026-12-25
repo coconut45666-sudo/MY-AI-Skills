@@ -1,27 +1,14 @@
 # TimeStop
 
-**Stop avoidable model requests while your AI waits for your answer.**
+**Have your AI agent ask its questions together and wait for one reply.**
 
 <!-- downloads -->
 
 [Download English ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-en.zip) · [简体中文](README.zh-CN.md) · [Setup guide](GUIDE.md) · [SHA-256](downloads/SHA256SUMS.txt) · v2.0.0
 
-![Recorded local test client: two questions together, missing title still waiting, then the agent continues after completion](docs/images/timestop-sample.gif)
-
-Recorded from a **local test client** driving the real Codex app-server and TimeStop MCP form, with a scripted loopback provider. The form waits with one provider request, asks again only for the missing title, then the agent continues and the count reaches two. This is **not native Codex UI, a live provider test or a billing measurement**. It cannot stop already-running inference or unrelated host actions. [See the exact fallback output](docs/images/fallback-output.svg) and [isolated Codex results](docs/TESTING.md).
+![Example conversation. An agent asks for layout and title together. You answer Full photo and Afterglow before it continues.](docs/images/reply.svg)
 
 <!-- /downloads -->
-
-## Reproduce the local form sample
-
-Requires a local Codex CLI with plugin support and Python 3.11+. From the repository root, build a disposable local plugin, then start the sample client:
-
-```sh
-python3 timestop/scripts/package_plugin.py --out timestop/build/sample-market
-TS_MARKETPLACE="$PWD/timestop/build/sample-market" python3 timestop/tests/sample_form.py
-```
-
-Open `http://127.0.0.1:8767/`. First leave the form unanswered; then choose a layout and submit with the title blank. The form requests only the title again; after you fill it, the scripted local provider gets one more request. The test creates a temporary Codex profile, binds only to loopback, and uses no account credentials. Restart the command for a fresh form.
 
 ## Try it in an idle chat
 
