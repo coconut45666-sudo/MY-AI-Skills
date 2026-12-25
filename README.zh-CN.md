@@ -9,13 +9,13 @@
   <a href="timestop/README.zh-CN.md"><img src="timestop/docs/images/timestop.svg" width="48%" alt="打开时停中文介绍"></a>
 </p>
 
-**[Anchor](anchor/README.zh-CN.md) · 网页做好了，怎么发给朋友？**<br>
-只打包你选中的文件，用已有的托管服务发布，再从访客的角度检查链接。暂时没有托管服务，也能先看本地预览。[安装 Anchor](anchor/README.zh-CN.md#安装)
+**[Anchor](anchor/README.zh-CN.md) · AI 做好了网页，朋友却打不开？**<br>
+本地预览只有自己能看；新手想分享网页，往往卡在 Cloudflare 配置和部署。Anchor 帮你挑出要公开的内容，通过已有托管服务发布（**无需配置 Cloudflare**）、拿到可分享链接，再以访客身份核实能否打开。它本身不提供托管，也不能凭空生成公网链接；没有托管服务时，先做本地预览。[安装 Anchor](anchor/README.zh-CN.md#安装)
 
 <img src="anchor/docs/anchor-sample.zh-CN.gif" width="740" alt="Anchor 示例：访客用无痕浏览器打开 GitHub Pages 链接">
 
-**[时停](timestop/README.zh-CN.md) · AI 能先问完再动手吗？**<br>
-把需要你拍板的事放在一起问，等你一次答完，再在原对话继续。只装基础技能就能用文字提问。[选择安装方式](timestop/GUIDE.zh-CN.md)
+**[时停](timestop/README.zh-CN.md) · 等你回答时，AI 还在跑、还在耗 token？**<br>
+需要你拍板时，AI 若继续猜测或调用模型，可能白耗 token，还会做错。时停让它一次问齐关键问题并结束当前轮次，等你答完再在原对话继续；在支持的宿主上，可选拦截机制还能阻止等待期间经它路由的新模型请求。它不能中止已发出的请求，也不保证零费用。[选择安装方式](timestop/GUIDE.zh-CN.md)
 
 <img src="timestop/docs/images/timestop-sample.gif" width="740" alt="时停隔离测试：一次问两题，漏答仍等待，答齐后继续；本地模拟服务">
 
