@@ -2,23 +2,23 @@
 
 [English](README.md) · [MIT 许可证](LICENSE)
 
-这两个技能针对 AI 工作流程里容易失控的两步：**网页链接发出去后别人能否真的打开**，以及**智能体开始执行前，你能否先把决定答齐**。都可以先在本地试用。
+这两个技能是为新手做的：**不配置 Cloudflare，也能让 AI 寻找朋友真正能打开的网页链接**；**AI 问你问题时，不再一边等一边继续发模型请求、浪费 token**。实际效果取决于宿主的工具与权限，本地示例无需付费服务。
 
-## Anchor · 做好网页，还要看朋友能否打开
+## Anchor · 不配置 Cloudflare，也能把网页分享给朋友
 
-电脑上能预览，不等于朋友能打开。[Anchor](anchor/README.zh-CN.md) 只准备你选中的文件，协助用已有的托管服务发布，并以访客身份检查。Anchor 不提供托管服务。
+AI 做出网页后却只给你 `localhost`、登录才能看的预览或一个文件夹，朋友仍打不开。[Anchor](anchor/README.zh-CN.md)让智能体先找可用的发布方式（**不要求 Cloudflare**），只打包你允许公开的文件；获得授权后再发布、用未登录访客身份检查链接。它不能凭空提供托管、账号或公网地址。
 
-<a href="anchor/examples/photo-page/"><img src="anchor/docs/photo-page-mobile.png" width="300" alt="仓库自带的 Afterglow 示例网页在手机浏览器中的真实截图"></a>
+[![动图演示：Anchor 不依赖 Cloudflare 寻找分享方式、打包网站、拒绝私密文件，并验证托管链接](anchor/docs/anchor-actions.zh-CN.gif)](anchor/README.zh-CN.md)
 
-[两文件示例](anchor/examples/photo-page/)使用生成的示意海岸图片，在本地就能预览。满意后再[安装 Anchor](anchor/README.zh-CN.md#安装)处理自己的网页。本地截图**不等于**公开链接已验证。
+动图是**技能流程示意**加**实际本地打包脚本结果**，不是智能体或公开部署的录像。[示例网页](anchor/examples/photo-page/)只是*输入*，不能证明 Anchor 的发布能力。[自己复现打包与拦截](anchor/README.zh-CN.md#自己复现检查)，或[查看本地手机预览截图](anchor/docs/photo-page-mobile.png)。
 
-## 时停 · 先答完，再让 AI 动手
+## 时停 · 问我问题时，别继续消耗 token
 
-智能体常常一道一道问，或者没拿齐选择就开工。[时停](timestop/README.zh-CN.md)把问题一起问，让你一次答完。文字技能让智能体结束当前回复；兼容的同步表单能等必填项齐全后再返回。
+AI 问你问题时还在继续干活或一道一道追问，就可能白白消耗模型请求。[时停](timestop/README.zh-CN.md)让它一次问齐并结束本轮；兼容的同步表单或应用请求控制器可以在答齐前拦住**经过它们**的新模型请求。这能避免部分新的 token 消耗，不能停止已经发出的推理/调用，也不能承诺账单为零。
 
-<a href="timestop/README.zh-CN.md"><img src="timestop/docs/images/fallback-output.zh-CN.svg" width="640" alt="时停文字后备输出：待答标记、两道问题和一次答齐的说明"></a>
+[![动图演示：时停一次问两题，缺少答案时拒绝放行，答齐后放行](timestop/docs/images/timestop-actions.zh-CN.gif)](timestop/README.zh-CN.md)
 
-图片排版自[真实文字后备输出](timestop/scripts/questions.py)，不是托管智能体的截图。[选择安装方式](timestop/GUIDE.zh-CN.md)并试着回答两道题。
+动图重放[文字后备函数](timestop/scripts/questions.py)与[本地请求控制器](timestop/scripts/gate.py)，**不是线上智能体实录**。另一次[隔离 Codex 测试](timestop/docs/TESTING.zh-CN.md)里，表单等待 335 秒期间，本地模拟服务收到零次新增请求。纯文字技能无法保证宿主的其他操作都停止。[亲自试一次提问流程](timestop/README.zh-CN.md#找一条空闲对话试试)。
 
 <details>
 <summary><b>拿一张图片，把两个技能串起来试试</b></summary>

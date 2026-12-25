@@ -1,14 +1,14 @@
 # TimeStop
 
-**Have your AI agent ask its questions together and wait for one reply.**
+**Stop avoidable model requests while your AI waits for your answer.**
 
 <!-- downloads -->
 
 [Download English ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-en.zip) · [简体中文](README.zh-CN.md) · [Setup guide](GUIDE.md) · [SHA-256](downloads/SHA256SUMS.txt) · v2.0.0
 
-![Actual TimeStop text fallback output, rendered as an image: two questions with a wait marker.](docs/images/fallback-output.svg)
+![Animated local replay: TimeStop asks twice at once, avoids routed model requests while an answer is missing, then accepts the complete batch](docs/images/timestop-actions.gif)
 
-Rendered from the [text fallback function](scripts/questions.py) with layout and title questions; it is **not** a screenshot of a running host. [See the illustrated conversation](docs/images/reply.svg).
+A replay of the [text fallback](scripts/questions.py) and the optional [application gate](scripts/gate.py), **not** a recording of a running host. The hold can prevent *new* requests on supported paths; it cannot stop already-running inference, prove zero token use or guarantee a zero bill. The gate only controls requests routed through it; a text skill alone cannot enforce this hold. [See the exact fallback output](docs/images/fallback-output.svg) and [isolated Codex results](docs/TESTING.md).
 
 <!-- /downloads -->
 
