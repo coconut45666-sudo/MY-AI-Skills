@@ -12,7 +12,7 @@ Two skills I use with AI agents. Pick the part of the job you want help with.
 **[Anchor](anchor/) · Send a website to a friend**<br>
 Prepare only the files you picked, publish through a host you have and check the link as a visitor. No host yet? Start with a local preview. [Install Anchor](anchor/GUIDE.md)
 
-<img src="anchor/docs/anchor-sample.gif" width="420" alt="Anchor local sample: mobile page and full-size photo; no public URL">
+<img src="anchor/docs/anchor-sample.gif" width="740" alt="Anchor sample: GitHub Pages URL opened by an unsigned-in visitor">
 
 **[TimeStop](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/timestop) · Get all the questions in one go**<br>
 Have your agent ask for the choices it needs, then continue in the same chat after you reply. The basic skill works in text. [Choose a setup](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/timestop/GUIDE.md)
