@@ -6,7 +6,9 @@
 
 [Download English ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-en.zip) · [简体中文](README.zh-CN.md) · [Setup guide](GUIDE.md) · [SHA-256](downloads/SHA256SUMS.txt) · v2.0.0
 
-![Example conversation. An agent asks for layout and title together. You answer Full photo and Afterglow before it continues.](docs/images/reply.svg)
+![Actual TimeStop text fallback output, rendered as an image: two questions with a wait marker.](docs/images/fallback-output.svg)
+
+Rendered from the [text fallback function](scripts/questions.py) with layout and title questions; it is **not** a screenshot of a running host. [See the illustrated conversation](docs/images/reply.svg).
 
 <!-- /downloads -->
 

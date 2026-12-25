@@ -6,7 +6,9 @@
 
 我用 AI 做网站时，在自己电脑上看到页面并不难。麻烦的是把链接发过去以后，朋友到底能看到什么？Anchor 把这一步也交给 AI 检查。
 
-![使用已有托管服务的示例。先在本地预览，经你确认后发布，再用未登录的手机浏览器查看照片。](docs/visitor.zh-CN.svg)
+<img src="docs/photo-page-mobile.png" width="340" alt="仓库自带的 Afterglow 示例网页在手机浏览器中的截图">
+
+这张图是使用生成的示意海岸图片制作的[示例网页](examples/photo-page/)的**本地浏览器截图**，不是对公网链接的验证。[查看访客检查流程](docs/visitor.zh-CN.svg)。
 
 **链接由托管服务提供。** Anchor 本身不提供服务器。谁能看、能用多久、是否收费，都取决于所用平台。只有本地工具时，可以先拿到预览、网站文件夹或待上传的 ZIP。
 
@@ -18,9 +20,11 @@
 
 ## 用一张图试试
 
-保存 [Coast.jpg](https://raw.githubusercontent.com/coconut45666-sudo/coconut45666-sudo/main/art/Coast.jpg) 或选一张自己的照片，附在对话里，先发这段话。
+保存 [coast.jpg](examples/photo-page/coast.jpg) 或选一张自己的照片，附在对话里，先发这段话。
 
 > 用 Anchor 做一个适合手机看的《海边的傍晚》页面，只用我附上的这张图。先给我私下预览，告诉我如果分享，谁能打开。暂时别发布。
+
+不装技能也能复现：在仓库根目录执行 `python3 -m http.server 8000 --directory anchor/examples/photo-page`，打开 `http://localhost:8000/`。Anchor 的可选打包与验证脚本需要 Python 3.11 或更新版本；HTML 页面本身不需要 Python。[查看完整的两文件示例](examples/photo-page/)。
 
 确认满意，而且愿意公开，再单独授权发布。
 

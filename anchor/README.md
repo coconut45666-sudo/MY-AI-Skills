@@ -6,15 +6,19 @@
 
 I could get a page running on my computer. The hard part was knowing what a friend would see on theirs. Anchor gives your AI agent a way to check that last step.
 
-![Example with an existing host. Preview locally, approve the upload, then check the photo on a signed-out phone.](https://raw.githubusercontent.com/coconut45666-sudo/MY-AI-Skills/main/anchor/docs/visitor.svg)
+<img src="https://raw.githubusercontent.com/coconut45666-sudo/MY-AI-Skills/main/anchor/docs/photo-page-mobile.png" width="340" alt="Mobile browser capture of the bundled Afterglow photo page">
+
+This is a local browser capture of the [sample site](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/) with a generated illustrative coast image, **not** a verified public deployment. [See the visitor-check workflow](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/visitor.svg).
 
 **Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
 
 ## Try it with one photo
 
-Save [Coast.jpg](https://raw.githubusercontent.com/coconut45666-sudo/coconut45666-sudo/main/art/Coast.jpg) or choose your own photo. Attach it to your agent and ask for a preview.
+Save [coast.jpg](https://raw.githubusercontent.com/coconut45666-sudo/MY-AI-Skills/main/anchor/examples/photo-page/coast.jpg) or choose your own photo. Attach it to your agent and ask for a preview.
 
 > Use Anchor to make a mobile-friendly page titled Afterglow. Include only the photo I attached. Show me a private preview and tell me who could open a shared link. Don’t publish yet.
+
+Want to reproduce the sample without an agent? Run `python3 -m http.server 8000 --directory anchor/examples/photo-page` from the repository root, then open `http://localhost:8000/`. Python 3.11+ is required for Anchor’s optional staging and verification scripts; the HTML page itself needs no Python. [Browse the complete two-file example](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/).
 
 Happy with it? If you want a public link, give a separate instruction.
 
