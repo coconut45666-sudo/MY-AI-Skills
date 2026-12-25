@@ -4,21 +4,21 @@
 
 Two small skills for the parts of an AI workflow that fail at the handoff: **knowing if a visitor can actually open your page** and **getting your decisions before the agent starts work**. Neither requires a paid service to try locally.
 
-## Anchor · See what you can share
+## Anchor · From selected files to a safe shareable bundle
 
-A page working on your laptop does not prove a friend can open its link. [Anchor](anchor/) prepares only the files you choose, helps you publish on a host you already have, and checks the result as a visitor. It does not provide hosting.
+A local screenshot only proves the page renders on your machine. [Anchor](anchor/) helps an agent check which files may be published, prepare a verified ZIP, and—**only with your approval and a host you already use**—check the resulting link as a signed-out visitor. It does not host anything itself.
 
-<a href="anchor/examples/photo-page/"><img src="anchor/docs/photo-page-mobile.png" width="300" alt="Real mobile browser capture of the bundled Afterglow photo-page example"></a>
+[![Animated replay: Anchor stages two approved files into a website ZIP, then refuses a private .env file](anchor/docs/anchor-actions.gif)](anchor/README.md)
 
-The [two-file example](anchor/examples/photo-page/) uses a generated illustrative coast image and produces this mobile page. Try it locally, then [install Anchor](anchor/GUIDE.md) to prepare your own site. A screenshot of a local page is **not** proof of a public link.
+The animation replays the **actual local packaging helper**, not a recording of an agent or a public deployment. The [sample page](anchor/examples/photo-page/) is the *input*, not proof of Anchor's publishing ability. [Try the checks](anchor/README.md#try-the-checks) or [view the local mobile capture](anchor/docs/photo-page-mobile.png).
 
-## TimeStop · Decide before the agent proceeds
+## TimeStop · Collect decisions before work continues
 
-Agents often ask one question at a time or start building with missing choices. [TimeStop](timestop/) batches the questions and asks for one complete reply. The text-only skill ends its turn; a compatible synchronous form can hold the tool response until the fields are complete.
+[TimeStop](timestop/) asks related questions together. The text-only skill ends its turn; the optional application gate can refuse new model requests **routed through it** until all required answers are valid.
 
-<a href="timestop/"><img src="timestop/docs/images/fallback-output.svg" width="640" alt="Output from TimeStop's text fallback: a wait marker, two questions and instructions to reply once"></a>
+[![Animated replay: TimeStop asks two questions, rejects an incomplete answer, and accepts a complete one](timestop/docs/images/timestop-actions.gif)](timestop/README.md)
 
-This is [real text fallback output](timestop/scripts/questions.py), rendered as an image—not a screenshot of a hosted agent. [Choose a setup](timestop/GUIDE.md) and try the two-question example.
+The animation replays the [fallback function](timestop/scripts/questions.py) and [local gate](timestop/scripts/gate.py); it is **not** a live agent recording. In a separate [isolated Codex test](timestop/docs/TESTING.md), a form wait of 335 seconds produced zero new requests at the scripted local provider. A text skill alone cannot guarantee that other host actions stop. [Try the two-question flow](timestop/README.md#try-it-in-an-idle-chat).
 
 <details>
 <summary><b>Try them together with one picture</b></summary>

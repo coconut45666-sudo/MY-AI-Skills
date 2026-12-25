@@ -4,21 +4,21 @@
 
 这两个技能针对 AI 工作流程里容易失控的两步：**网页链接发出去后别人能否真的打开**，以及**智能体开始执行前，你能否先把决定答齐**。都可以先在本地试用。
 
-## Anchor · 做好网页，还要看朋友能否打开
+## Anchor · 先检查，再打包和分享
 
-电脑上能预览，不等于朋友能打开。[Anchor](anchor/README.zh-CN.md) 只准备你选中的文件，协助用已有的托管服务发布，并以访客身份检查。Anchor 不提供托管服务。
+网页在自己电脑上能打开，不等于别人能看到。[Anchor](anchor/README.zh-CN.md)协助智能体筛选允许公开的文件、准备验证过的网站 ZIP；**获得你的发布授权且已有托管平台时**，再检查未登录访客能否打开链接。它本身不提供托管。
 
-<a href="anchor/examples/photo-page/"><img src="anchor/docs/photo-page-mobile.png" width="300" alt="仓库自带的 Afterglow 示例网页在手机浏览器中的真实截图"></a>
+[![动图演示：Anchor 将两份获准公开的文件打包为网站 ZIP，并拒绝混入的私密 .env 文件](anchor/docs/anchor-actions.zh-CN.gif)](anchor/README.zh-CN.md)
 
-[两文件示例](anchor/examples/photo-page/)使用生成的示意海岸图片，在本地就能预览。满意后再[安装 Anchor](anchor/README.zh-CN.md#安装)处理自己的网页。本地截图**不等于**公开链接已验证。
+动图重放的是**实际本地打包脚本的结果**，不是智能体或公开部署的录像。[示例网页](anchor/examples/photo-page/)只是*输入*，不能证明 Anchor 的发布能力。[自己复现打包与拦截](anchor/README.zh-CN.md#自己复现检查)，或[查看本地手机预览截图](anchor/docs/photo-page-mobile.png)。
 
-## 时停 · 先答完，再让 AI 动手
+## 时停 · 决定答齐，才能继续
 
-智能体常常一道一道问，或者没拿齐选择就开工。[时停](timestop/README.zh-CN.md)把问题一起问，让你一次答完。文字技能让智能体结束当前回复；兼容的同步表单能等必填项齐全后再返回。
+[时停](timestop/README.zh-CN.md)让智能体一次问齐相关问题。纯文字技能让本轮回复结束；可选的应用请求控制器则能在答案齐全之前拒绝**经过它**的新模型请求。
 
-<a href="timestop/README.zh-CN.md"><img src="timestop/docs/images/fallback-output.zh-CN.svg" width="640" alt="时停文字后备输出：待答标记、两道问题和一次答齐的说明"></a>
+[![动图演示：时停一次问两题，缺少答案时拒绝放行，答齐后放行](timestop/docs/images/timestop-actions.zh-CN.gif)](timestop/README.zh-CN.md)
 
-图片排版自[真实文字后备输出](timestop/scripts/questions.py)，不是托管智能体的截图。[选择安装方式](timestop/GUIDE.zh-CN.md)并试着回答两道题。
+动图重放[文字后备函数](timestop/scripts/questions.py)与[本地请求控制器](timestop/scripts/gate.py)，**不是线上智能体实录**。另一次[隔离 Codex 测试](timestop/docs/TESTING.zh-CN.md)里，表单等待 335 秒期间，本地模拟服务收到零次新增请求。纯文字技能无法保证宿主的其他操作都停止。[亲自试一次提问流程](timestop/README.zh-CN.md#找一条空闲对话试试)。
 
 <details>
 <summary><b>拿一张图片，把两个技能串起来试试</b></summary>

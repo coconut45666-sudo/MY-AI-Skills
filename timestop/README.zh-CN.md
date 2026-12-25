@@ -6,9 +6,9 @@
 
 [下载中文 ZIP](https://github.com/coconut45666-sudo/MY-AI-Skills/raw/refs/heads/main/timestop/downloads/timestop-zh-CN.zip) · [English](README.md) · [安装指南](GUIDE.zh-CN.md) · [SHA-256 校验值](downloads/SHA256SUMS.txt) · v2.0.0
 
-![时停的真实文字后备输出排版图：待答标记与两道问题。](docs/images/fallback-output.zh-CN.svg)
+![本地流程动图：时停一次问两题，缺少答案时可选的请求控制器拒绝放行，答齐后放行](docs/images/timestop-actions.zh-CN.gif)
 
-这张图排版自[文字后备函数](scripts/questions.py)的布局与标题问题，**不是**运行中的智能体截图。[查看对话示意图](docs/images/reply.zh-CN.svg)。
+动图重放[文字后备函数](scripts/questions.py)和可选的[应用请求控制器](scripts/gate.py)，**不是运行中智能体的录像**。控制器只能拦截经过它的请求；纯文字技能无法强制宿主暂停。[查看准确的文字输出](docs/images/fallback-output.zh-CN.svg)及[隔离 Codex 测试结果](docs/TESTING.zh-CN.md)。
 
 <!-- /downloads -->
 

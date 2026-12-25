@@ -6,11 +6,21 @@
 
 I could get a page running on my computer. The hard part was knowing what a friend would see on theirs. Anchor gives your AI agent a way to check that last step.
 
-<img src="https://raw.githubusercontent.com/coconut45666-sudo/MY-AI-Skills/main/anchor/docs/photo-page-mobile.png" width="340" alt="Mobile browser capture of the bundled Afterglow photo page">
+![Animated local replay: approved files become a website ZIP; adding .env stops packaging before a ZIP is created](docs/anchor-actions.gif)
 
-This is a local browser capture of the [sample site](https://github.com/coconut45666-sudo/MY-AI-Skills/tree/main/anchor/examples/photo-page/) with a generated illustrative coast image, **not** a verified public deployment. [See the visitor-check workflow](https://github.com/coconut45666-sudo/MY-AI-Skills/blob/main/anchor/docs/visitor.svg).
+The animation replays the **local packaging helper**, not an agent session or public deployment. It shows a verified two-file ZIP and a rejected `.env` file. The [mobile capture](docs/photo-page-mobile.png) is only a browser view of the [sample input page](examples/photo-page/), not evidence of visitor access. [See the visitor-check workflow](docs/visitor.svg).
 
 **Your host supplies the link.** Anchor includes no hosting. Access, expiry and cost depend on your platform. With only local tools, your agent can prepare a preview, a folder or an upload-ready ZIP.
+
+## Try the checks
+
+With Python 3.11+ and the [bundled photo page](examples/photo-page/), run the staging helper on a copy of that page and supply a JSON public-file list containing `index.html` and `coast.jpg`:
+
+```sh
+python3 anchor/scripts/stage-site.py static PUBLIC_DIR NEW_OUTPUT --public-list APPROVED.json --zip SITE.zip
+```
+
+A successful run reports `staged: true`, `files: 2`, `zipCreated: true`; the ZIP contains just `index.html` and `coast.jpg`. Add `.env` to `PUBLIC_DIR` and rerun with **new output names**: the helper stops with `Private or unsupported file in selected content` and creates no ZIP. This is a local safety check, **not** a guarantee that the published link works for a signed-out visitor. [Full packaging rules](references/publish-adaptations.md).
 
 ## Try it with one photo
 
